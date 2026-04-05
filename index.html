@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentals of Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;
+  --surface:#181b24;
+  --surface2:#1e2130;
+  --surface3:#252939;
+  --border:#2e3347;
+  --accent:#6c63ff;
+  --accent2:#ff6b6b;
+  --accent3:#43e97b;
+  --accent4:#f7971e;
+  --accent5:#38b2ac;
+  --text:#e8eaf0;
+  --text2:#9aa0b8;
+  --text3:#6b7291;
+  --high-yield:#ffd700;
+  --trap:#ff4757;
+  --must:#00d2ff;
+  --def:#a29bfe;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 8px 32px rgba(0,0,0,.45);
+  --shadow-sm:0 2px 12px rgba(0,0,0,.3);
+  --font-main:'Cairo',sans-serif;
+  --transition:.25s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-main);line-height:1.75;min-height:100vh;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* SIDEBAR NAV */
+#sidebar{
+  position:fixed;top:0;right:0;width:260px;height:100vh;
+  background:var(--surface);border-left:1px solid var(--border);
+  overflow-y:auto;z-index:1000;transform:translateX(100%);
+  transition:transform var(--transition);padding:20px 0;
+}
+#sidebar.open{transform:translateX(0)}
+#sidebar-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;
+  display:none;backdrop-filter:blur(4px);
+}
+#sidebar-overlay.show{display:block}
+.sidebar-header{padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.sidebar-header h3{font-size:14px;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.sidebar-nav a{
+  display:block;padding:10px 20px;color:var(--text2);
+  text-decoration:none;font-size:13px;transition:all var(--transition);
+  border-right:3px solid transparent;
+}
+.sidebar-nav a:hover,.sidebar-nav a.active{
+  color:var(--text);background:var(--surface2);
+  border-right-color:var(--accent);
+}
+.sidebar-nav .nav-ch{
+  font-size:11px;color:var(--text3);padding:12px 20px 4px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+
+/* TOP BAR */
+#topbar{
+  position:sticky;top:0;z-index:900;
+  background:rgba(15,17,23,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  padding:12px 24px;
+}
+#topbar h1{font-size:16px;font-weight:700;flex:1;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.mode-toggle{
+  display:flex;background:var(--surface2);border-radius:50px;padding:4px;gap:4px;
+}
+.mode-btn{
+  padding:6px 16px;border:none;border-radius:50px;cursor:pointer;
+  font-family:var(--font-main);font-size:13px;font-weight:600;
+  transition:all var(--transition);color:var(--text2);background:transparent;
+}
+.mode-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(108,99,255,.4)}
+.menu-btn{
+  background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  border-radius:var(--radius-sm);padding:8px 14px;cursor:pointer;
+  font-size:18px;transition:all var(--transition);
+}
+.menu-btn:hover{background:var(--surface3);border-color:var(--accent)}
+
+/* PROGRESS BAR */
+#progress-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  z-index:9999;transition:width .2s;
+}
+
+/* SEARCH */
+#search-wrap{padding:0 24px 0;margin-bottom:0;background:var(--surface);border-bottom:1px solid var(--border)}
+#search-box{
+  width:100%;padding:10px 16px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:var(--radius);
+  color:var(--text);font-family:var(--font-main);font-size:14px;
+  outline:none;transition:border-color var(--transition);margin:12px 0;
+}
+#search-box:focus{border-color:var(--accent)}
+#search-box::placeholder{color:var(--text3)}
+
+/* MAIN LAYOUT */
+#main{
+  max-width:900px;margin:0 auto;padding:0 24px 60px;
+}
+
+/* HERO */
+.hero{
+  padding:60px 0 40px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(108,99,255,.15) 0%,transparent 70%);
+}
+.hero-badge{
+  display:inline-block;background:var(--surface2);border:1px solid var(--border);
+  border-radius:50px;padding:6px 18px;font-size:12px;color:var(--accent);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1.2;
+  margin-bottom:16px;
+  background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-subtitle{font-size:18px;color:var(--text2);margin-bottom:32px}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:32px}
+.hero-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;text-align:center;transition:all var(--transition);cursor:pointer;
+}
+.hero-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.hero-card .icon{font-size:28px;margin-bottom:8px}
+.hero-card .title{font-size:13px;font-weight:700;color:var(--text)}
+.hero-card .sub{font-size:11px;color:var(--text3)}
+
+/* CHAPTER */
+.chapter{
+  margin:32px 0;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);background:var(--surface);
+}
+.chapter-header{
+  display:flex;align-items:center;gap:16px;padding:20px 24px;
+  background:linear-gradient(135deg,var(--surface2),var(--surface3));
+  cursor:pointer;user-select:none;transition:all var(--transition);
+  border-bottom:1px solid var(--border);
+}
+.chapter-header:hover{background:var(--surface3)}
+.ch-num{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;
+}
+.ch-title{flex:1}
+.ch-title h2{font-size:18px;font-weight:800;margin-bottom:2px}
+.ch-title p{font-size:13px;color:var(--text2)}
+.ch-toggle{color:var(--text3);transition:transform var(--transition);font-size:20px}
+.chapter.open .ch-toggle{transform:rotate(180deg)}
+.chapter-body{display:none;padding:24px}
+.chapter.open .chapter-body{display:block}
+
+/* SECTION */
+.section{margin-bottom:28px}
+.section-title{
+  font-size:16px;font-weight:800;color:var(--text);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::before{
+  content:'';width:4px;height:18px;border-radius:2px;flex-shrink:0;
+}
+.section-title.blue::before{background:var(--accent)}
+.section-title.red::before{background:var(--accent2)}
+.section-title.green::before{background:var(--accent3)}
+.section-title.orange::before{background:var(--accent4)}
+.section-title.teal::before{background:var(--accent5)}
+
+/* EXPLANATION BOX */
+.explain-box{
+  background:var(--surface2);border-radius:var(--radius);padding:16px 20px;
+  border-right:4px solid var(--accent);margin-bottom:16px;
+  font-size:14.5px;color:var(--text2);line-height:1.8;
+}
+.explain-box .arabic{color:var(--text);margin-bottom:6px}
+
+/* DEFINITION */
+.def-box{
+  background:linear-gradient(135deg,rgba(162,155,254,.08),rgba(108,99,255,.08));
+  border:1px solid rgba(162,155,254,.25);border-radius:var(--radius);
+  padding:16px 20px;margin-bottom:12px;
+}
+.def-box .def-label{
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--def);font-weight:700;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.def-box .def-text{font-size:14px;color:var(--text);font-weight:500}
+.def-box .def-ar{font-size:13px;color:var(--text2);margin-top:6px}
+
+/* BADGE LABELS */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:50px;font-size:11px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.badge.high-yield{background:rgba(255,215,0,.15);color:var(--high-yield);border:1px solid rgba(255,215,0,.3)}
+.badge.trap{background:rgba(255,71,87,.12);color:var(--trap);border:1px solid rgba(255,71,87,.3)}
+.badge.must{background:rgba(0,210,255,.1);color:var(--must);border:1px solid rgba(0,210,255,.25)}
+.badge.def-badge{background:rgba(162,155,254,.12);color:var(--def);border:1px solid rgba(162,155,254,.3)}
+
+/* TRAP BOX */
+.trap-box{
+  background:rgba(255,71,87,.06);border:1px solid rgba(255,71,87,.25);
+  border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+}
+.trap-box .trap-header{
+  font-size:11px;color:var(--trap);font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.trap-box .trap-content{font-size:13.5px;color:var(--text2)}
+
+/* HIGH YIELD BOX */
+.hy-box{
+  background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.2);
+  border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+}
+.hy-box .hy-header{
+  font-size:11px;color:var(--high-yield);font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.hy-box .hy-content{font-size:13.5px;color:var(--text2)}
+
+/* GRID CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;transition:all var(--transition);
+}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.card .card-icon{font-size:24px;margin-bottom:10px}
+.card .card-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
+.card .card-body{font-size:13px;color:var(--text2);line-height:1.7}
+.card.accent1{border-top:3px solid var(--accent)}
+.card.accent2{border-top:3px solid var(--accent2)}
+.card.accent3{border-top:3px solid var(--accent3)}
+.card.accent4{border-top:3px solid var(--accent4)}
+.card.accent5{border-top:3px solid var(--accent5)}
+
+/* LIST STYLED */
+.styled-list{list-style:none;margin-bottom:14px}
+.styled-list li{
+  padding:8px 12px 8px 12px;border-bottom:1px solid var(--border);
+  font-size:13.5px;color:var(--text2);display:flex;align-items:flex-start;gap:10px;
+  transition:background var(--transition);
+}
+.styled-list li:last-child{border-bottom:none}
+.styled-list li:hover{background:var(--surface2);border-radius:var(--radius-sm)}
+.styled-list li .bullet{
+  width:6px;height:6px;border-radius:50%;margin-top:7px;flex-shrink:0;
+}
+.bullet-accent{background:var(--accent)}
+.bullet-red{background:var(--accent2)}
+.bullet-green{background:var(--accent3)}
+.bullet-orange{background:var(--accent4)}
+
+/* STEPS */
+.steps{margin-bottom:16px}
+.step-item{
+  display:flex;gap:14px;padding:12px;border-radius:var(--radius-sm);
+  margin-bottom:8px;background:var(--surface2);border:1px solid var(--border);
+  transition:all var(--transition);
+}
+.step-item:hover{border-color:var(--accent);background:var(--surface3)}
+.step-num{
+  width:32px;height:32px;border-radius:50%;background:var(--accent);
+  color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;
+}
+.step-content .step-title{font-size:13.5px;font-weight:700;color:var(--text)}
+.step-content .step-desc{font-size:12.5px;color:var(--text2);margin-top:3px}
+
+/* COMPARE TABLE */
+.compare-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13.5px}
+.compare-table th{
+  background:var(--surface3);padding:10px 14px;text-align:right;
+  color:var(--accent);font-weight:700;border-bottom:2px solid var(--border);
+}
+.compare-table td{
+  padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);
+  vertical-align:top;
+}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:var(--surface2)}
+
+/* FORMULA */
+.formula{
+  background:linear-gradient(135deg,rgba(108,99,255,.1),rgba(67,233,123,.08));
+  border:1px solid rgba(108,99,255,.3);border-radius:var(--radius);
+  padding:16px 20px;margin-bottom:12px;text-align:center;
+}
+.formula .f-eq{font-size:22px;font-weight:900;color:var(--accent);margin-bottom:6px;direction:ltr}
+.formula .f-desc{font-size:12.5px;color:var(--text2);line-height:1.7}
+
+/* COLLAPSIBLE SECTION */
+.collapsible{margin-bottom:10px}
+.collapsible-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;transition:all var(--transition);
+}
+.collapsible-header:hover{background:var(--surface3);border-color:var(--accent)}
+.collapsible-header h4{font-size:14px;font-weight:700;color:var(--text)}
+.collapsible-header .c-icon{color:var(--text3);transition:transform var(--transition)}
+.collapsible.open .c-icon{transform:rotate(180deg)}
+.collapsible-body{
+  display:none;padding:14px 16px;background:var(--surface);
+  border:1px solid var(--border);border-top:none;
+  border-radius:0 0 var(--radius-sm) var(--radius-sm);
+}
+.collapsible.open .collapsible-body{display:block}
+
+/* QUIZ */
+.quiz-section{
+  background:linear-gradient(135deg,rgba(108,99,255,.08),rgba(255,107,107,.05));
+  border:1px solid rgba(108,99,255,.2);border-radius:var(--radius);
+  padding:24px;margin-top:24px;
+}
+.quiz-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+}
+.quiz-header h3{font-size:17px;font-weight:800;color:var(--text)}
+.quiz-score-badge{
+  background:var(--surface2);border-radius:50px;padding:6px 16px;
+  font-size:13px;font-weight:700;color:var(--accent);
+}
+.question-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;margin-bottom:14px;
+  transition:border-color var(--transition);
+}
+.question-card.correct{border-color:var(--accent3)!important;background:rgba(67,233,123,.05)}
+.question-card.wrong{border-color:var(--trap)!important;background:rgba(255,71,87,.05)}
+.q-num{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.q-text{font-size:14px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.7}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-opt{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 14px;
+  background:var(--surface3);border:1px solid var(--border);border-radius:var(--radius-sm);
+  cursor:pointer;transition:all var(--transition);
+}
+.q-opt:hover{border-color:var(--accent);background:rgba(108,99,255,.1)}
+.q-opt.selected{border-color:var(--accent);background:rgba(108,99,255,.15)}
+.q-opt.opt-correct{border-color:var(--accent3)!important;background:rgba(67,233,123,.1)!important}
+.q-opt.opt-wrong{border-color:var(--trap)!important;background:rgba(255,71,87,.1)!important}
+.q-opt input[type=radio]{display:none}
+.opt-label{font-size:13.5px;color:var(--text2)}
+.opt-letter{
+  width:22px;height:22px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--text3);flex-shrink:0;
+}
+.tf-btns{display:flex;gap:8px}
+.tf-btn{
+  flex:1;padding:10px;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface3);color:var(--text2);cursor:pointer;
+  font-family:var(--font-main);font-size:13px;font-weight:700;
+  transition:all var(--transition);
+}
+.tf-btn:hover{border-color:var(--accent)}
+.tf-btn.selected{border-color:var(--accent);background:rgba(108,99,255,.15);color:var(--text)}
+.tf-btn.opt-correct{border-color:var(--accent3)!important;background:rgba(67,233,123,.1)!important;color:var(--accent3)!important}
+.tf-btn.opt-wrong{border-color:var(--trap)!important;background:rgba(255,71,87,.1)!important;color:var(--trap)!important}
+
+.q-explanation{
+  margin-top:12px;padding:12px 14px;background:rgba(108,99,255,.08);
+  border-radius:var(--radius-sm);border-right:3px solid var(--accent);
+  font-size:13px;color:var(--text2);display:none;
+}
+.q-explanation.show{display:block}
+.quiz-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.quiz-btn{
+  padding:10px 24px;border:none;border-radius:var(--radius-sm);
+  font-family:var(--font-main);font-size:14px;font-weight:700;cursor:pointer;
+  transition:all var(--transition);
+}
+.quiz-btn.primary{background:var(--accent);color:#fff}
+.quiz-btn.primary:hover{background:#7c73ff;transform:translateY(-1px);box-shadow:0 4px 16px rgba(108,99,255,.4)}
+.quiz-btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.quiz-btn.secondary:hover{border-color:var(--accent);background:var(--surface3)}
+.quiz-result{
+  display:none;background:var(--surface2);border-radius:var(--radius);
+  padding:20px;text-align:center;margin-top:16px;
+}
+.quiz-result.show{display:block}
+.result-score{font-size:40px;font-weight:900;margin-bottom:8px}
+.result-score.good{color:var(--accent3)}
+.result-score.ok{color:var(--accent4)}
+.result-score.bad{color:var(--accent2)}
+.result-msg{font-size:14px;color:var(--text2)}
+
+/* SUMMARY SECTION */
+.summary-section{
+  background:linear-gradient(135deg,var(--surface2),var(--surface3));
+  border-radius:var(--radius);padding:24px;margin-bottom:24px;
+  border:1px solid var(--border);
+}
+.summary-section h2{font-size:20px;font-weight:900;margin-bottom:20px;
+  background:linear-gradient(90deg,var(--high-yield),var(--accent4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.def-list{list-style:none}
+.def-list li{
+  padding:12px 0;border-bottom:1px solid var(--border);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.def-list li:last-child{border-bottom:none}
+.def-term{font-weight:700;color:var(--def);min-width:220px;font-size:13.5px}
+.def-meaning{font-size:13.5px;color:var(--text2);flex:1}
+
+/* HIDDEN IN TEST MODE */
+body.test-mode .explain-box,
+body.test-mode .explain-box .arabic,
+body.test-mode .section-body-content .def-ar,
+body.test-mode .q-explanation{display:none!important}
+body.study-mode .quiz-result{display:none!important}
+
+/* HIGHLIGHT */
+.highlight{background:rgba(255,215,0,.12);color:var(--high-yield);padding:1px 6px;border-radius:4px;font-weight:700}
+.en-term{color:var(--accent);font-weight:700}
+.ar-note{color:var(--text2);font-style:italic}
+
+/* TAB ROW */
+.tab-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{
+  padding:7px 16px;border-radius:50px;background:var(--surface2);
+  border:1px solid var(--border);color:var(--text2);cursor:pointer;
+  font-family:var(--font-main);font-size:12px;font-weight:600;
+  transition:all var(--transition);
+}
+.tab-btn:hover{border-color:var(--accent);color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* TIPS GRID */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.tip-card{
+  background:rgba(255,215,0,.04);border:1px solid rgba(255,215,0,.15);
+  border-radius:var(--radius-sm);padding:12px;
+}
+.tip-card .tip-icon{font-size:18px;margin-bottom:6px}
+.tip-card .tip-text{font-size:12.5px;color:var(--text2);line-height:1.6}
+
+/* MOBILE */
+@media(max-width:640px){
+  #main{padding:0 14px 50px}
+  .hero{padding:40px 0 24px}
+  .chapter-header{padding:16px}
+  .chapter-body{padding:16px}
+  .cards-grid{grid-template-columns:1fr}
+  .def-term{min-width:140px}
+  .tips-grid{grid-template-columns:1fr}
+}
+
+/* SEARCH HIGHLIGHT */
+.search-hl{background:rgba(108,99,255,.3);border-radius:3px;padding:0 2px}
+
+/* ANIMATE ON OPEN */
+.chapter-body{animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* FINAL QUIZ */
+#final-quiz-section{
+  margin:32px 0;background:linear-gradient(135deg,rgba(255,215,0,.06),rgba(108,99,255,.08));
+  border:1px solid rgba(255,215,0,.2);border-radius:var(--radius);padding:28px;
+}
+#final-quiz-section h2{
+  font-size:22px;font-weight:900;text-align:center;margin-bottom:8px;
+  background:linear-gradient(90deg,var(--high-yield),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+#final-quiz-section .subtitle{text-align:center;color:var(--text2);font-size:14px;margin-bottom:28px}
+
+.back-to-top{
+  position:fixed;bottom:24px;left:24px;z-index:500;
+  width:44px;height:44px;border-radius:50%;background:var(--accent);
+  border:none;color:#fff;font-size:20px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(108,99,255,.4);
+  transition:all var(--transition);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+}
+.back-to-top.show{opacity:1;pointer-events:auto}
+.back-to-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(108,99,255,.5)}
+
+/* ADV/DISADV GRID */
+.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ad-box{background:var(--surface2);border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border)}
+.ad-box .ad-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.ad-box.adv .ad-title{color:var(--accent3)}
+.ad-box.disadv .ad-title{color:var(--accent2)}
+.ad-box ul{list-style:none}
+.ad-box ul li{font-size:12.5px;color:var(--text2);padding:4px 0;display:flex;gap:8px;align-items:flex-start}
+.ad-box ul li::before{content:'•';flex-shrink:0;margin-top:1px}
+.ad-box.adv ul li::before{color:var(--accent3)}
+.ad-box.disadv ul li::before{color:var(--accent2)}
+@media(max-width:500px){.ad-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="study-mode">
+<div id="progress-bar"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div id="sidebar">
+  <div class="sidebar-header"><h3>📚 محتوى الكورس</h3></div>
+  <nav class="sidebar-nav">
+    <div class="nav-ch">الأبواب</div>
+    <a href="#ch1" onclick="closeSidebar()">📘 Chapter 1 — Introduction</a>
+    <a href="#ch7" onclick="closeSidebar()">📗 Chapter 7 — Planning</a>
+    <a href="#ch8" onclick="closeSidebar()">📙 Chapter 8 — Decisions</a>
+    <a href="#ch11" onclick="closeSidebar()">📕 Chapter 11 — Organizing</a>
+    <a href="#ch13" onclick="closeSidebar()">📓 Chapter 13 — HRM</a>
+    <div class="nav-ch">مراجعة</div>
+    <a href="#summary" onclick="closeSidebar()">⭐ High-Yield Summary</a>
+    <a href="#definitions" onclick="closeSidebar()">📝 Key Definitions</a>
+    <a href="#final-quiz-section" onclick="closeSidebar()">🎯 Final Mixed Quiz</a>
+  </nav>
+</div>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <h1>Fundamentals of Management</h1>
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="study-btn" onclick="setMode('study')">📖 Study</button>
+    <button class="mode-btn" id="test-btn" onclick="setMode('test')">🎯 Test</button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div id="search-wrap">
+  <input type="text" id="search-box" placeholder="🔍 ابحث في المحتوى..." oninput="doSearch(this.value)">
+</div>
+
+<div id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Fundamentals of Management — DS122 / DS251</div>
+  <h1>مذاكرة Management<br></h1>
+  <div class="hero-subtitle">شرح كامل + أسئلة امتحانات + أجوبة — Dr. Doaa Saleh</div>
+  <div class="hero-cards">
+    <div class="hero-card" onclick="openChapter('ch1')">
+      <div class="icon">📘</div>
+      <div class="title">Chapter 1</div>
+      <div class="sub">Introduction</div>
+    </div>
+    <div class="hero-card" onclick="openChapter('ch7')">
+      <div class="icon">📗</div>
+      <div class="title">Chapter 7</div>
+      <div class="sub">Principles of Planning</div>
+    </div>
+    <div class="hero-card" onclick="openChapter('ch8')">
+      <div class="icon">📙</div>
+      <div class="title">Chapter 8</div>
+      <div class="sub">Making Decisions</div>
+    </div>
+    <div class="hero-card" onclick="openChapter('ch11')">
+      <div class="icon">📕</div>
+      <div class="title">Chapter 11</div>
+      <div class="sub">Fundamentals of Organizing</div>
+    </div>
+    <div class="hero-card" onclick="openChapter('ch13')">
+      <div class="icon">📓</div>
+      <div class="title">Chapter 13</div>
+      <div class="sub">Human Resource Management</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER 1 — INTRODUCTION
+══════════════════════════════════════ -->
+<div class="chapter open" id="ch1">
+  <div class="chapter-header" onclick="toggleChapter('ch1')">
+    <div class="ch-num" style="background:linear-gradient(135deg,#6c63ff,#a29bfe);color:#fff">1</div>
+    <div class="ch-title">
+      <h2>Chapter 1 — Introduction</h2>
+      <p>Management, Functions, Skills, Effectiveness vs Efficiency</p>
+    </div>
+    <div class="ch-toggle">▾</div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- WHAT IS MANAGEMENT -->
+    <div class="section">
+      <div class="section-title blue">🏢 What is Management?</div>
+      <div class="explain-box">
+        <div class="arabic">ببساطة — Management هي إنك تحقق أهداف الـ organization بتاعتك عن طريق الناس والموارد المختلفة. يعني مش بس بتشتغل لوحدك، بتشتغل معاه الفريق وتوجههم صح.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Definition — Management</div>
+        <div class="def-text">Management is the process of reaching organizational goals by working with and through people and other organizational resources.</div>
+        <div class="def-ar">العملية اللي بيتم فيها الوصول لأهداف المؤسسة عن طريق العمل مع الناس والموارد الأخرى.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">🎯 Role of Management</div>
+        <div class="def-text">To guide the organization towards its goals through its resources.</div>
+        <div class="def-ar">توجيه المؤسسة نحو أهدافها باستخدام مواردها.</div>
+      </div>
+      <div class="explain-box">
+        <div class="arabic">الـ Management بتُعرَّف بثلاث طرق: كـ Process (عملية)، كـ Knowledge (معرفة)، وكـ Individuals (أفراد). المهم في الامتحان التعريف الكامل!</div>
+      </div>
+    </div>
+
+    <!-- MANAGEMENT FUNCTIONS -->
+    <div class="section">
+      <div class="section-title blue">⚙️ The Four Management Functions</div>
+      <div class="explain-box">
+        <div class="arabic">أهم حاجة في الكورس كله — الـ 4 Functions دول بيظهروا في كل امتحان. اتذكرهم بـ POIC: Planning - Organizing - Influencing - Controlling</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ High Yield — الأكتر في الامتحان</div>
+        <div class="hy-content">الـ 4 Functions هم: <span class="en-term">Planning → Organizing → Influencing → Controlling</span>. دول مش series مفصولة — بيتفاعلوا مع بعض.</div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card accent1">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Planning</div>
+          <div class="card-body">بتحدد هتعمل إيه، إمتى، وإزاي.<br><strong>Short-term & Long-term plans</strong><br>الهدف: تحقيق الـ goals وعمل الأشياء الصح.<br><span style="color:var(--trap);font-size:12px">❌ Common Mistake: Not establishing objectives for all important areas / not exploring viable alternatives</span></div>
+        </div>
+        <div class="card accent2">
+          <div class="card-icon">🗂️</div>
+          <div class="card-title">Organizing</div>
+          <div class="card-body">توزيع المهام على الأقسام والأفراد الصح.<br>Individual success → Department → Organization<br>لازم يكون adaptable & flexible.<br><span style="color:var(--trap);font-size:12px">❌ Common Mistake: Not establishing departments appropriately / inappropriate spans of management</span></div>
+        </div>
+        <div class="card accent3">
+          <div class="card-icon">🧭</div>
+          <div class="card-title">Influencing</div>
+          <div class="card-body">توجيه وتحفيز الناس — بُتسمى كمان: motivating, leading, directing, actuating.<br>Main part = Motivate people<br>Focus on: increasing productivity<br><span style="color:var(--trap);font-size:12px">❌ Common Mistake: Not communicating properly / being manager but not leader</span></div>
+        </div>
+        <div class="card accent4">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Controlling</div>
+          <div class="card-body">بتقيس الأداء، بتقارنه بالخطة، وبتعدل لو في مشكلة.<br>3 steps: Measure → Compare → Apply corrections<br><span style="color:var(--trap);font-size:12px">❌ Common Mistake: Not monitoring progress / not measuring performance</span></div>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Common Exam Trap</div>
+        <div class="trap-content">الـ management functions مش one-time — هي continuing and related activities! لو الامتحان قالك "series of continuing and <strong>unrelated</strong> activities" → FALSE ❌. ولو قالك "concentrates on individual goals" → FALSE ❌. دي organizational goals مش individual.</div>
+      </div>
+    </div>
+
+    <!-- ORGANIZATIONAL RESOURCES -->
+    <div class="section">
+      <div class="section-title green">🏗️ Organizational Resources</div>
+      <div class="cards-grid">
+        <div class="card accent5"><div class="card-icon">👥</div><div class="card-title">Human</div><div class="card-body">الموارد البشرية — الموظفين والمديرين</div></div>
+        <div class="card accent1"><div class="card-icon">🏭</div><div class="card-title">Raw Materials</div><div class="card-body">المواد الخام اللي بتُستخدم في الإنتاج</div></div>
+        <div class="card accent3"><div class="card-icon">💰</div><div class="card-title">Monetary</div><div class="card-body">الموارد المالية — الكاش والميزانية</div></div>
+        <div class="card accent4"><div class="card-icon">🏢</div><div class="card-title">Assets / Capital</div><div class="card-body">الأصول والرأسمال — مباني، آلات إلخ</div></div>
+      </div>
+    </div>
+
+    <!-- EFFECTIVENESS VS EFFICIENCY -->
+    <div class="section">
+      <div class="section-title red">⚖️ Effectiveness vs Efficiency</div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Common Exam Trap — الفرق دا بيجي دايماً!</div>
+        <div class="trap-content"><strong>Effectiveness</strong> = doing the RIGHT things (الأشياء الصح) — يعني بتحقق الأهداف<br><strong>Efficiency</strong> = doing things RIGHT (بتعملها صح) — يعني بتستخدم الموارد بشكل مثالي<br><br>تذكر: <span class="highlight">Effect → Right Things | Effici → Things Right</span></div>
+      </div>
+      <table class="compare-table">
+        <tr><th>المفهوم</th><th>التعريف</th><th>المعنى</th></tr>
+        <tr><td><strong style="color:var(--accent)">Managerial Effectiveness</strong></td><td>Management's use of organizational resources in meeting organizational goals</td><td>The closer to goals = more effective</td></tr>
+        <tr><td><strong style="color:var(--accent2)">Managerial Efficiency</strong></td><td>The proportion of total organizational resources that contribute to productivity during the manufacturing process</td><td>Higher proportion = more efficient</td></tr>
+      </table>
+    </div>
+
+    <!-- MANAGEMENT SKILLS -->
+    <div class="section">
+      <div class="section-title orange">🎓 Management Skills</div>
+      <div class="explain-box">
+        <div class="arabic">في نظرتين للـ skills: الـ Classic View بتاع Robert Katz و Contemporary View. الأهم في الامتحان هو الـ Classic View.</div>
+      </div>
+
+      <div class="collapsible open">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>👁️ Classic View — Robert L. Katz</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="hy-box">
+            <div class="hy-header">⭐ Must Memorize</div>
+            <div class="hy-content">
+              <strong style="color:var(--accent)">Technical Skills:</strong> ability to apply specialized knowledge & expertise to work techniques & procedures.<br>
+              <strong style="color:var(--accent3)">Human Skills:</strong> ability to work WITH people (مع الناس).<br>
+              <strong style="color:var(--accent4)">Conceptual Skills:</strong> ability to see the organization as a WHOLE (الصورة الكبيرة).
+            </div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Exam Trap الأكتر تكرار!</div>
+            <div class="trap-content">Human skills ≠ see organization as a whole! ده Conceptual Skills. وConceptual skills هي الأعلى للـ Top Management.<br>في الامتحان لو قالك "Human skills involve the ability to see the organization as a whole" → FALSE ❌</div>
+          </div>
+          <div class="explain-box">
+            <div class="arabic">المديرين فوق (Top Level) = Conceptual أكتر. المديرين تحت (Low Level) = Technical أكتر. وHuman Skills = متساوية تقريباً في كل المستويات.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🔄 Contemporary View</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <p style="font-size:13.5px;color:var(--text2);margin-bottom:10px">Expansion of Classic View in 2 steps: (1) Define major activities managers perform, (2) List skills needed.</p>
+          <div class="cards-grid">
+            <div class="card accent1"><div class="card-title">Task-related activities</div><div class="card-body">Managing organization tasks</div></div>
+            <div class="card accent2"><div class="card-title">People-related activities</div><div class="card-body">Managing organization people</div></div>
+            <div class="card accent3"><div class="card-title">Change-related activities</div><div class="card-body">Modifying organization components</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ CH1 -->
+    <div class="quiz-section" id="quiz-ch1">
+      <div class="quiz-header">
+        <h3>🎯 Mini Quiz — Chapter 1</h3>
+        <div class="quiz-score-badge" id="score-ch1">0/5</div>
+      </div>
+
+      <div class="question-card" id="qch1-1">
+        <div class="q-num">سؤال 1 — True / False</div>
+        <div class="q-text">The four basic management functions are planning, organizing, influencing and controlling.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch1-1','T','T','quiz-ch1')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch1-1','F','T','quiz-ch1')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch1-1">✅ <strong>TRUE.</strong> الـ 4 functions هم بالضبط: Planning, Organizing, Influencing, Controlling.</div>
+      </div>
+
+      <div class="question-card" id="qch1-2">
+        <div class="q-num">سؤال 2 — MCQ</div>
+        <div class="q-text">Which of the following statements is TRUE for the management functions?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch1-2','a','a','quiz-ch1')"><span class="opt-letter">A</span><span class="opt-label">It reaches goals by working with and through people.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch1-2','b','a','quiz-ch1')"><span class="opt-letter">B</span><span class="opt-label">It is a one-time function in an organization.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch1-2','c','a','quiz-ch1')"><span class="opt-letter">C</span><span class="opt-label">It is a series of continuing and unrelated activities.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch1-2','d','a','quiz-ch1')"><span class="opt-letter">D</span><span class="opt-label">It concentrates on reaching individual goals.</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch1-2">✅ <strong>A صح.</strong> B غلط — مش one-time. C غلط — الأنشطة related مش unrelated. D غلط — organizational goals مش individual.</div>
+      </div>
+
+      <div class="question-card" id="qch1-3">
+        <div class="q-num">سؤال 3 — True / False</div>
+        <div class="q-text">Managerial Effectiveness refers to "doing the things right."</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch1-3','T','F','quiz-ch1')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch1-3','F','F','quiz-ch1')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch1-3">❌ <strong>FALSE.</strong> "Doing things right" = Efficiency. أما Effectiveness = "doing the RIGHT things" — يعني تحقيق الأهداف الصح.</div>
+      </div>
+
+      <div class="question-card" id="qch1-4">
+        <div class="q-num">سؤال 4 — MCQ</div>
+        <div class="q-text">Robert L. Katz's "Human Skills" refers to:</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch1-4','a','b','quiz-ch1')"><span class="opt-letter">A</span><span class="opt-label">Ability to apply specialized knowledge to work techniques</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch1-4','b','b','quiz-ch1')"><span class="opt-letter">B</span><span class="opt-label">Ability to work with people</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch1-4','c','b','quiz-ch1')"><span class="opt-letter">C</span><span class="opt-label">Ability to see the organization as a whole</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch1-4','d','b','quiz-ch1')"><span class="opt-letter">D</span><span class="opt-label">Ability to modify organization components</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch1-4">✅ <strong>B صح.</strong> A = Technical Skills. C = Conceptual Skills. D = Change-related activity (Contemporary).</div>
+      </div>
+
+      <div class="question-card" id="qch1-5">
+        <div class="q-num">سؤال 5 — True / False</div>
+        <div class="q-text">Human skills, unlike technical skills, involve the ability to see the organization as a whole.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch1-5','T','F','quiz-ch1')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch1-5','F','F','quiz-ch1')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch1-5">❌ <strong>FALSE.</strong> ده من الـ Final Exam 2025! الـ Conceptual Skills هي اللي بتشوف الـ organization as a whole. Human Skills = ability to work WITH people.</div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="quiz-btn primary" onclick="submitQuiz('quiz-ch1','score-ch1',5)">✅ تحقق من الإجابات</button>
+        <button class="quiz-btn secondary" onclick="resetQuiz('quiz-ch1','score-ch1')">🔄 إعادة</button>
+      </div>
+      <div class="quiz-result" id="result-quiz-ch1"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER 7 — PRINCIPLES OF PLANNING
+══════════════════════════════════════ -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header" onclick="toggleChapter('ch7')">
+    <div class="ch-num" style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#0f1117">7</div>
+    <div class="ch-title">
+      <h2>Chapter 7 — Principles of Planning</h2>
+      <p>Planning Definition, Purposes, Steps, MBO, Objectives</p>
+    </div>
+    <div class="ch-toggle">▾</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title green">📋 Definition of Planning</div>
+      <div class="explain-box">
+        <div class="arabic">Planning = إنك تحدد "هتروح فين" و"هتعمل إيه" عشان تحقق أهدافك. دي أول وأهم وظيفة للمدير — بتبني عليها كل حاجة تانية.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Definition 1</div>
+        <div class="def-text">Planning is the process of determining how the organization can get where it wants to go, and what it will do to accomplish its objectives.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Definition 2 (More Detailed)</div>
+        <div class="def-text">The systematic development of action programs aimed at reaching agreed-upon business objectives by the process of analyzing, evaluating, and selecting among the opportunities which are foreseen.</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ High Yield — Planning is PRIMARY</div>
+        <div class="hy-content">Planning هي الـ Primary/First function من الـ 4 functions. الـ Controlling بيرجع للـ Planning (completing the cycle). من الـ Final 2025: Planning is b) Primary/First function of the manager ✅</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title green">🎯 Purposes of Planning</div>
+      <div class="explain-box">
+        <div class="arabic">في نظرتين — Classic بتقول في هدفين: Protective وAffirmative. والـ Contemporary بتقول هدف واحد بسيط.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card accent1">
+          <div class="card-icon">🛡️</div>
+          <div class="card-title">Protective Purpose (Classic)</div>
+          <div class="card-body">To minimize the risk by reducing the uncertainties surrounding business conditions and clarifying the consequences of related management actions.<br><br><span style="color:var(--text3);font-size:12px">= بتقلل الـ risk والـ uncertainty</span></div>
+        </div>
+        <div class="card accent3">
+          <div class="card-icon">📈</div>
+          <div class="card-title">Affirmative Purpose (Classic)</div>
+          <div class="card-body">To increase the degree of organizational success.<br><br><span style="color:var(--text3);font-size:12px">= بتزود فرص النجاح</span></div>
+        </div>
+        <div class="card accent5">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Contemporary Purpose</div>
+          <div class="card-body">To help the organization reach its objectives.<br><br><span style="color:var(--text3);font-size:12px">= مباشرة: تحقيق الأهداف</span></div>
+        </div>
+      </div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Exam Trap</div>
+        <div class="trap-content">الـ <strong>Protective purpose</strong> = minimize RISK / reduce UNCERTAINTY. مش "increase success" — ده الـ Affirmative. لو الامتحان سألك عن كل منهم، افرق بينهم كويس!</div>
+      </div>
+
+      <div class="section-title green" style="margin-top:16px">✅ Advantages & ⚠️ Disadvantages</div>
+      <div class="ad-grid">
+        <div class="ad-box adv">
+          <div class="ad-title">✅ Advantages</div>
+          <ul>
+            <li>Helps managers to be future-oriented</li>
+            <li>Enhances decision coordination</li>
+            <li>Emphasizes organizational objectives</li>
+            <li>Basis for organizing, influencing and controlling</li>
+          </ul>
+        </div>
+        <div class="ad-box disadv">
+          <div class="ad-title">❌ Potential Disadvantage</div>
+          <ul>
+            <li>Overemphasized planning program can take up too much managerial time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title green">🪜 Planning Steps (6 Steps)</div>
+      <div class="explain-box">
+        <div class="arabic">6 خطوات بالترتيب — ترتيبهم مهم جداً في الامتحان!</div>
+      </div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title">State organizational objectives</div><div class="step-desc">حدد الأهداف أول حاجة</div></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title">List alternative ways of reaching objectives</div><div class="step-desc">اكتب البدائل الممكنة</div></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title">Develop premises on which to base each alternative</div><div class="step-desc">ابني افتراضات لكل بديل</div></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><div class="step-title">Choose the best alternative for reaching objectives</div><div class="step-desc">اختار أحسن بديل</div></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content"><div class="step-title">Develop plans to pursue the chosen alternative</div><div class="step-desc">طور الخطط للبديل المختار</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--accent2)">6</div><div class="step-content"><div class="step-title">Put the plans into action</div><div class="step-desc">نفّذ الخطط — الخطوة الأخيرة!</div></div></div>
+      </div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Midterm Trap — The LAST step</div>
+        <div class="trap-content">الخطوة الأخيرة في Planning = <strong>"Put the plans into action"</strong>. مش "evaluate goals" ومش "choose alternative". (Midterm Q14)</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title green">🏆 Organizational Objectives</div>
+      <div class="def-box">
+        <div class="def-label">📌 Definition</div>
+        <div class="def-text">A target toward which the open management system is directed. Properly developed organizational objectives reflect the purpose of the organization.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">🏢 Main Objectives of Any Business</div>
+        <div class="def-text">1. Profit is the motivating force for managers.<br>2. Service to customers (provision of desired economic values) justifies the business's existence.<br>3. Managers have social responsibilities in accordance with ethical and moral codes of society.</div>
+      </div>
+
+      <div class="section-title green" style="margin-top:14px">⏰ Types of Objectives</div>
+      <div class="cards-grid">
+        <div class="card accent1"><div class="card-title">Short-term objectives</div><div class="card-body">Targets to be achieved in <strong>one year or less</strong></div></div>
+        <div class="card accent4"><div class="card-title">Intermediate-term objectives</div><div class="card-body">Targets to be achieved in <strong>one to five years</strong></div></div>
+        <div class="card accent3"><div class="card-title">Long-term objectives</div><div class="card-body">Targets to be achieved in <strong>five to seven years</strong></div></div>
+      </div>
+
+      <div class="section-title green" style="margin-top:14px">📊 8 Areas for Organizational Objectives</div>
+      <ul class="styled-list">
+        <li><span class="bullet bullet-accent"></span>Market Standing</li>
+        <li><span class="bullet bullet-accent"></span>Innovation</li>
+        <li><span class="bullet bullet-accent"></span>Productivity</li>
+        <li><span class="bullet bullet-accent"></span>Physical and Financial Resources</li>
+        <li><span class="bullet bullet-accent"></span>Profitability</li>
+        <li><span class="bullet bullet-accent"></span>Managerial Performance and Development</li>
+        <li><span class="bullet bullet-accent"></span>Worker Performance and Attitude</li>
+        <li><span class="bullet bullet-accent"></span>Public Responsibility</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title green">📐 SMART Objectives</div>
+      <div class="cards-grid">
+        <div class="card accent1"><div class="card-icon">🎯</div><div class="card-title">S — Specific</div><div class="card-body">محدد وواضح</div></div>
+        <div class="card accent2"><div class="card-icon">📏</div><div class="card-title">M — Measurable</div><div class="card-body">قابل للقياس</div></div>
+        <div class="card accent3"><div class="card-icon">✅</div><div class="card-title">A — Attainable</div><div class="card-body">قابل للتحقيق</div></div>
+        <div class="card accent4"><div class="card-icon">🔗</div><div class="card-title">R — Relevant</div><div class="card-body">ذو صلة</div></div>
+        <div class="card accent5"><div class="card-icon">⏰</div><div class="card-title">T — Time-bound</div><div class="card-body">محدد بوقت</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title green">🤝 Management by Objectives (MBO)</div>
+      <div class="explain-box">
+        <div class="arabic">MBO = إنت وبوسك بتحددوا الأهداف مع بعض، وعلى أساسها بيتم تقييمك ومكافأتك. فكرة مهمة في الامتحان!</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ The 3 Basic Parts of MBO</div>
+        <div class="hy-content">
+          1. All individuals are assigned a <strong>specialized set of objectives</strong><br>
+          2. <strong>Performance reviews</strong> are conducted periodically<br>
+          3. <strong>Rewards</strong> are given to individuals
+        </div>
+      </div>
+      <div class="section-title green" style="margin-top:14px">✅ Success Factors for MBO</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title">Top management must be committed</div><div class="step-desc">الإدارة العليا لازم تكون ملتزمة بالـ MBO</div></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title">Managers and subordinates develop goals together</div><div class="step-desc">المديرين والموظفين بيحددوا الأهداف مع بعض</div></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title">Employee performance conscientiously evaluated</div><div class="step-desc">التقييم بيكون دقيق مقابل الأهداف</div></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><div class="step-title">Management follow through with rewards</div><div class="step-desc">المكافأة بتكون على حسب الأداء</div></div></div>
+      </div>
+      <div class="ad-grid">
+        <div class="ad-box adv">
+          <div class="ad-title">✅ Advantages</div>
+          <ul>
+            <li>Continually emphasizes what should be done to achieve goals</li>
+            <li>Secures employee commitment to organizational goals</li>
+          </ul>
+        </div>
+        <div class="ad-box disadv">
+          <div class="ad-title">❌ Disadvantages</div>
+          <ul>
+            <li>Development of objectives can be time consuming</li>
+            <li>Increases the volume of paperwork</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ CH7 -->
+    <div class="quiz-section" id="quiz-ch7">
+      <div class="quiz-header">
+        <h3>🎯 Mini Quiz — Chapter 7</h3>
+        <div class="quiz-score-badge" id="score-ch7">0/5</div>
+      </div>
+
+      <div class="question-card" id="qch7-1">
+        <div class="q-num">سؤال 1 — MCQ</div>
+        <div class="q-text">The protective purpose of planning is to ________.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch7-1','a','d','quiz-ch7')"><span class="opt-letter">A</span><span class="opt-label">Decrease paperwork and red tape</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-1','b','d','quiz-ch7')"><span class="opt-letter">B</span><span class="opt-label">Increase the degree of organizational success</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-1','c','d','quiz-ch7')"><span class="opt-letter">C</span><span class="opt-label">Optimize the use of organizational resources</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-1','d','d','quiz-ch7')"><span class="opt-letter">D</span><span class="opt-label">Minimize risk by reducing the uncertainties surrounding business conditions</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch7-1">✅ <strong>D صح.</strong> B = Affirmative purpose مش Protective. الـ Protective = minimize risk + reduce uncertainty.</div>
+      </div>
+
+      <div class="question-card" id="qch7-2">
+        <div class="q-num">سؤال 2 — MCQ (Midterm 2022)</div>
+        <div class="q-text">The last step in the planning process is to ________.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch7-2','a','a','quiz-ch7')"><span class="opt-letter">A</span><span class="opt-label">Put the plans into action</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-2','b','a','quiz-ch7')"><span class="opt-letter">B</span><span class="opt-label">Evaluate the organizational goals</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-2','c','a','quiz-ch7')"><span class="opt-letter">C</span><span class="opt-label">Choose the best alternative for reaching objectives</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-2','d','a','quiz-ch7')"><span class="opt-letter">D</span><span class="opt-label">State the organizational objectives</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch7-2">✅ <strong>A صح.</strong> الخطوة الأخيرة = "Put the plans into action". C = خطوة 4. D = خطوة 1.</div>
+      </div>
+
+      <div class="question-card" id="qch7-3">
+        <div class="q-num">سؤال 3 — True / False</div>
+        <div class="q-text">Planning is the last function of the manager.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch7-3','T','F','quiz-ch7')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch7-3','F','F','quiz-ch7')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch7-3">❌ <strong>FALSE.</strong> Planning = PRIMARY / FIRST function. ده من الـ Final 2025.</div>
+      </div>
+
+      <div class="question-card" id="qch7-4">
+        <div class="q-num">سؤال 4 — MCQ</div>
+        <div class="q-text">Which of the following is an advantage of planning?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch7-4','a','b','quiz-ch7')"><span class="opt-letter">A</span><span class="opt-label">Eliminates all risks</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-4','b','b','quiz-ch7')"><span class="opt-letter">B</span><span class="opt-label">Enhances decision coordination</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-4','c','b','quiz-ch7')"><span class="opt-letter">C</span><span class="opt-label">Emphasizes immediate goals</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-4','d','b','quiz-ch7')"><span class="opt-letter">D</span><span class="opt-label">Promotes individual performance</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch7-4">✅ <strong>B صح.</strong> A غلط — Planning بتقلل الـ risk بس مش بتلغيه. C غلط — بتركز على organizational goals مش immediate. D غلط.</div>
+      </div>
+
+      <div class="question-card" id="qch7-5">
+        <div class="q-num">سؤال 5 — MCQ</div>
+        <div class="q-text">Long-term objectives are targets to be achieved in ________.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch7-5','a','c','quiz-ch7')"><span class="opt-letter">A</span><span class="opt-label">One year or less</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-5','b','c','quiz-ch7')"><span class="opt-letter">B</span><span class="opt-label">One to five years</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-5','c','c','quiz-ch7')"><span class="opt-letter">C</span><span class="opt-label">Five to seven years</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch7-5','d','c','quiz-ch7')"><span class="opt-letter">D</span><span class="opt-label">More than ten years</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch7-5">✅ <strong>C صح.</strong> Short-term = ≤1yr. Intermediate = 1-5yr. Long-term = 5-7yr.</div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="quiz-btn primary" onclick="submitQuiz('quiz-ch7','score-ch7',5)">✅ تحقق</button>
+        <button class="quiz-btn secondary" onclick="resetQuiz('quiz-ch7','score-ch7')">🔄 إعادة</button>
+      </div>
+      <div class="quiz-result" id="result-quiz-ch7"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER 8 — MAKING DECISIONS
+══════════════════════════════════════ -->
+<div class="chapter" id="ch8">
+  <div class="chapter-header" onclick="toggleChapter('ch8')">
+    <div class="ch-num" style="background:linear-gradient(135deg,#f7971e,#ffd200);color:#0f1117">8</div>
+    <div class="ch-title">
+      <h2>Chapter 8 — Making Decisions</h2>
+      <p>Decision Types, Rational Process, Risk vs Uncertainty, Group Techniques</p>
+    </div>
+    <div class="ch-toggle">▾</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title orange">🧠 Definitions</div>
+      <div class="def-box">
+        <div class="def-label">📌 Decision</div>
+        <div class="def-text">Is a choice made between two or more available alternatives.</div>
+        <div class="def-ar">اختيار بين اتنين أو أكتر من البدائل المتاحة.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Decision Making</div>
+        <div class="def-text">Is the process of choosing the best alternative for reaching objectives.</div>
+        <div class="def-ar">عملية اختيار أفضل بديل لتحقيق الأهداف.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title orange">🔀 Types of Decisions</div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Exam Trap — الأكتر غلط فيه!</div>
+        <div class="trap-content"><strong>Programmed Decision</strong> = routine and REPETITIVE (روتيني ومتكرر) — مش one-shot!<br><strong>Non-programmed Decision</strong> = ONE-SHOT decision (بيحصل مرة واحدة)<br><br>⚠️ من Midterm 2022: "A programmed decision is typically a one-shot structured decision" → FALSE ❌ (Non-programmed هو اللي one-shot)</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card accent1">
+          <div class="card-icon">🔁</div>
+          <div class="card-title">Programmed Decision</div>
+          <div class="card-body"><strong>Routine and repetitive</strong><br>قرارات روتينية بتتكرر كتير — زي ترتيب الإجازات، الطلبيات الاعتيادية<br><br>بيتعمل بـ: rules, procedures, policies</div>
+        </div>
+        <div class="card accent2">
+          <div class="card-icon">🎲</div>
+          <div class="card-title">Non-programmed Decision</div>
+          <div class="card-body"><strong>One-shot decision</strong><br>قرار خاص ومش متكرر — زي فتح فرع جديد، استراتيجية دخول سوق جديد<br><br>محتاج تفكير كتير ومعلومات أكتر</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Decisions are also categorized based on: (1) Time a manager must spend, (2) Proportion of organization involved, (3) Organizational functions they focus on.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title orange">👥 Responsibility for Decisions</div>
+      <div class="def-box">
+        <div class="def-label">📌 Decision Scope</div>
+        <div class="def-text">The proportion of the total management system that the decision will affect.</div>
+        <div class="def-ar">نسبة الـ management system اللي القرار هيأثر عليها.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Consensus</div>
+        <div class="def-text">Is an agreement on a decision by all the individuals involved in making that decision.</div>
+        <div class="def-ar">اتفاق جميع المشاركين على قرار واحد.</div>
+      </div>
+      <div class="ad-grid">
+        <div class="ad-box adv">
+          <div class="ad-title">✅ Consensus Advantages</div>
+          <ul>
+            <li>Focuses "several heads" on the decision</li>
+            <li>Employees more committed to implementing the decision</li>
+          </ul>
+        </div>
+        <div class="ad-box disadv">
+          <div class="ad-title">❌ Consensus Disadvantage</div>
+          <ul>
+            <li>Often involves time-consuming discussions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title orange">⚙️ Rational Decision-Making Process</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title">Identify an existing problem</div><div class="step-desc">حدد المشكلة الموجودة — الخطوة الأولى!</div></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title">List possible alternatives</div><div class="step-desc">اكتب البدائل الممكنة (مع مراعاة القيود)</div></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title">Select the most beneficial alternative</div><div class="step-desc">اختار الأفضل بعد تقييم الاحتمالات</div></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content"><div class="step-title">Implement the chosen alternative</div><div class="step-desc">نفّذ القرار بخطة دعم كاملة</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--accent2)">5</div><div class="step-content"><div class="step-title">Gather problem-related feedback</div><div class="step-desc">الخطوة الأخيرة — اجمع الـ feedback عن نتائج القرار</div></div></div>
+      </div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Midterm Trap</div>
+        <div class="trap-content">"Implementation of the chosen alternative is the FINAL step in the decision-making process" → <strong>FALSE ❌</strong><br>الخطوة الأخيرة = <strong>Gathering Problem-Related Feedback</strong>!<br><br>"The FIRST step is to identify an existing problem" → TRUE ✅</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ Limitations on Alternative Solutions</div>
+        <div class="hy-content">القيود اللي بتحدد عدد البدائل: (1) Authority factors, (2) Biological/human factors, (3) Physical factors, (4) Technological factors, (5) Economic factors</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title orange">⚡ Risk vs Uncertainty</div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Exam Trap — فرق مهم!</div>
+        <div class="trap-content"><strong>Risk</strong> = ممكن تحسب احتمالات النتائج إحصائياً (statistical probabilities known)<br><strong>Uncertainty</strong> = الاحتمالات مش معروفة (probability NOT known in advance)<br><br>مثال: شركة فتحت 10 فروع في الصين → Risk. شركة مش فاتحت فروع قبل → Uncertainty.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title orange">🔧 Decision-Making Tools</div>
+      <div class="cards-grid">
+        <div class="card accent4">
+          <div class="card-icon">🧮</div>
+          <div class="card-title">Probability Theory</div>
+          <div class="card-body">Used in <strong>RISK situations</strong> (مش uncertainty).<br>Probability = likelihood that an event will actually occur.</div>
+        </div>
+        <div class="card accent5">
+          <div class="card-icon">🌳</div>
+          <div class="card-title">Decision Trees</div>
+          <div class="card-body">Graphic tool for decisions involving a <strong>series of steps</strong>.<br>بيحسب Net Expected Gain = Expected Value − Investment Cost</div>
+        </div>
+      </div>
+      <div class="formula">
+        <div class="f-eq">EV = I × P</div>
+        <div class="f-desc">
+          <strong style="color:var(--text)">EV</strong> = Expected Value (القيمة المتوقعة)<br>
+          <strong style="color:var(--text)">I</strong> = Income that alternative would produce<br>
+          <strong style="color:var(--text)">P</strong> = Probability of producing that income<br><br>
+          <strong style="color:var(--accent4)">مثال من الامتحان:</strong> I = $57,500 و P = 0.3 → EV = 57,500 × 0.3 = <strong style="color:var(--accent3)">$17,250</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title orange">👨‍👩‍👧‍👦 Group Decision Making</div>
+      <div class="ad-grid">
+        <div class="ad-box adv">
+          <div class="ad-title">✅ Advantages</div>
+          <ul>
+            <li>More and better decision alternatives</li>
+            <li>Draws on collective, diverse experiences</li>
+            <li>Members support implementation more fervently</li>
+          </ul>
+        </div>
+        <div class="ad-box disadv">
+          <div class="ad-title">❌ Disadvantages</div>
+          <ul>
+            <li>Takes longer to make decisions</li>
+            <li>Costs more (takes up time of more people)</li>
+            <li>Groupthink: efforts to maintain friendly relationships</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="collapsible open">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>💡 Brainstorming</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <p style="font-size:13.5px;color:var(--text2);margin-bottom:8px">كل الأعضاء يقولوا أفكارهم بحرية وبدون انتقاد — الهدف كمية أفكار كبيرة.</p>
+          <div class="ad-grid">
+            <div class="ad-box adv"><div class="ad-title">✅ Advantage</div><ul><li>Encouraging expression of as many useful ideas as possible</li></ul></div>
+            <div class="ad-box disadv"><div class="ad-title">❌ Disadvantage</div><ul><li>Wasting time on ideas that are wildly impractical</li></ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>📝 Nominal Group Technique (4 Steps)</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title">Each member writes down individual ideas</div></div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title">Each member presents ideas orally</div><div class="step-desc">بتتكتب على بورد عشان الكل يشوفها</div></div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title">Group discusses all ideas simultaneously</div><div class="step-desc">نقاش مفتوح وعشوائي</div></div></div>
+            <div class="step-item"><div class="step-num">4</div><div class="step-content"><div class="step-title">Secret ballot — idea with most votes wins</div><div class="step-desc">تصويت سري — الأعلى أصوات يتبنى</div></div></div>
+          </div>
+          <div class="ad-grid">
+            <div class="ad-box adv"><div class="ad-title">✅ Advantage</div><ul><li>Secret ballot: can support/reject ideas without fear of recrimination</li></ul></div>
+            <div class="ad-box disadv"><div class="ad-title">❌ Disadvantage</div><ul><li>No way of knowing WHY individuals voted the way they did</li></ul></div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Exam Trap</div>
+            <div class="trap-content">في Nominal Group Technique — الأعضاء بيقابلوا بعض face to face! (المرحلة 2 و 3).<br>بس الـ Delphi Technique = anonymous, NO face-to-face.<br><br>Midterm: "In the nominal group technique, group members never meet face to face" → FALSE ❌</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>📬 Delphi Technique (5 Steps)</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div class="step-content"><div class="step-title">A problem is identified</div></div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-content"><div class="step-title">Members offer anonymous solutions via questionnaire</div></div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-content"><div class="step-title">Responses compiled and sent to all members</div></div></div>
+            <div class="step-item"><div class="step-num">4</div><div class="step-content"><div class="step-title">Members generate NEW individual solutions after seeing others' responses</div></div></div>
+            <div class="step-item"><div class="step-num">5</div><div class="step-content"><div class="step-title">Steps 3 & 4 repeated until CONSENSUS is reached</div><div class="step-desc">⬅️ هنا بتخلص — لما تتحقق الـ consensus</div></div></div>
+          </div>
+          <div class="ad-grid">
+            <div class="ad-box adv"><div class="ad-title">✅ Advantage</div><ul><li>Ideas from members who are geographically separated or too busy to meet</li></ul></div>
+            <div class="ad-box disadv"><div class="ad-title">❌ Disadvantage</div><ul><li>Members unable to ask questions of one another</li></ul></div>
+          </div>
+          <div class="hy-box">
+            <div class="hy-header">⭐ Delphi Technique ends when...</div>
+            <div class="hy-content">Decision making using Delphi ends "once a consensus problem solution is reached" — من الـ Midterm 2022!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ CH8 -->
+    <div class="quiz-section" id="quiz-ch8">
+      <div class="quiz-header">
+        <h3>🎯 Mini Quiz — Chapter 8</h3>
+        <div class="quiz-score-badge" id="score-ch8">0/6</div>
+      </div>
+
+      <div class="question-card" id="qch8-1">
+        <div class="q-num">سؤال 1 — True / False (Midterm 2022)</div>
+        <div class="q-text">A programmed decision is typically a one-shot structured decision.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch8-1','T','F','quiz-ch8')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch8-1','F','F','quiz-ch8')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch8-1">❌ <strong>FALSE.</strong> Programmed = routine and repetitive. الـ NON-programmed هو اللي one-shot!</div>
+      </div>
+
+      <div class="question-card" id="qch8-2">
+        <div class="q-num">سؤال 2 — True / False (Midterm 2022)</div>
+        <div class="q-text">Implementation of the chosen alternative is the final step in the decision-making process.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch8-2','T','F','quiz-ch8')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch8-2','F','F','quiz-ch8')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch8-2">❌ <strong>FALSE.</strong> الخطوة الأخيرة = Gathering Problem-Related Feedback (مش Implementation)!</div>
+      </div>
+
+      <div class="question-card" id="qch8-3">
+        <div class="q-num">سؤال 3 — MCQ</div>
+        <div class="q-text">________ refers to situations where the probability that a particular outcome will occur is NOT known in advance.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch8-3','a','a','quiz-ch8')"><span class="opt-letter">A</span><span class="opt-label">Uncertainty</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-3','b','a','quiz-ch8')"><span class="opt-letter">B</span><span class="opt-label">Risk</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-3','c','a','quiz-ch8')"><span class="opt-letter">C</span><span class="opt-label">Hazard</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-3','d','a','quiz-ch8')"><span class="opt-letter">D</span><span class="opt-label">Heuristics</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch8-3">✅ <strong>A صح — Uncertainty.</strong> Risk = الاحتمالات معروفة إحصائياً. Uncertainty = غير معروفة.</div>
+      </div>
+
+      <div class="question-card" id="qch8-4">
+        <div class="q-num">سؤال 4 — MCQ (Midterm 2022)</div>
+        <div class="q-text">If (I) = $57,500 and (P) = 0.3, what is the Expected Value (EV)?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch8-4','a','a','quiz-ch8')"><span class="opt-letter">A</span><span class="opt-label">$17,250</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-4','b','a','quiz-ch8')"><span class="opt-letter">B</span><span class="opt-label">$191,666</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-4','c','a','quiz-ch8')"><span class="opt-letter">C</span><span class="opt-label">$74,750</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-4','d','a','quiz-ch8')"><span class="opt-letter">D</span><span class="opt-label">$40,250</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch8-4">✅ <strong>A = $17,250.</strong> EV = I × P = 57,500 × 0.3 = 17,250. الـ formula بسيطة بس الامتحان بيجيب أرقام مربكة!</div>
+      </div>
+
+      <div class="question-card" id="qch8-5">
+        <div class="q-num">سؤال 5 — True / False (Midterm 2022)</div>
+        <div class="q-text">In the Nominal Group Technique, group members never meet face to face.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch8-5','T','F','quiz-ch8')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch8-5','F','F','quiz-ch8')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch8-5">❌ <strong>FALSE.</strong> في Nominal Group، الأعضاء بيقابلوا بعض face to face (في الخطوات 2 و 3). اللي مش بيقابل = Delphi Technique.</div>
+      </div>
+
+      <div class="question-card" id="qch8-6">
+        <div class="q-num">سؤال 6 — MCQ</div>
+        <div class="q-text">Decision making using the Delphi technique ends ________.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch8-6','a','d','quiz-ch8')"><span class="opt-letter">A</span><span class="opt-label">With a secret ballot</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-6','b','d','quiz-ch8')"><span class="opt-letter">B</span><span class="opt-label">When members finally meet face to face</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-6','c','d','quiz-ch8')"><span class="opt-letter">C</span><span class="opt-label">After all questionnaires are scored</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch8-6','d','d','quiz-ch8')"><span class="opt-letter">D</span><span class="opt-label">Once a consensus problem solution is reached</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch8-6">✅ <strong>D صح.</strong> A = Nominal Group مش Delphi. الـ Delphi بيخلص لما الـ consensus تتحقق.</div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="quiz-btn primary" onclick="submitQuiz('quiz-ch8','score-ch8',6)">✅ تحقق</button>
+        <button class="quiz-btn secondary" onclick="resetQuiz('quiz-ch8','score-ch8')">🔄 إعادة</button>
+      </div>
+      <div class="quiz-result" id="result-quiz-ch8"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER 11 — FUNDAMENTALS OF ORGANIZING
+══════════════════════════════════════ -->
+<div class="chapter" id="ch11">
+  <div class="chapter-header" onclick="toggleChapter('ch11')">
+    <div class="ch-num" style="background:linear-gradient(135deg,#ff6b6b,#ee0979);color:#fff">11</div>
+    <div class="ch-title">
+      <h2>Chapter 11 — Fundamentals of Organizing</h2>
+      <p>Structure, Vertical/Horizontal Dimensioning, Departmentalization</p>
+    </div>
+    <div class="ch-toggle">▾</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title red">🏗️ What is Organizing?</div>
+      <div class="def-box">
+        <div class="def-label">📌 Organizing</div>
+        <div class="def-text">Is the process of establishing orderly uses for resources within the management system.</div>
+        <div class="def-ar">عملية ترتيب استخدام الموارد داخل نظام الإدارة بشكل منظم.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Organizing Skills</div>
+        <div class="def-text">Is the ABILITY to establish orderly uses for resources within the management system.</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ Importance of Organizing (3 Points)</div>
+        <div class="hy-content">
+          1. It is the <strong>primary mechanism</strong> managers use to activate plans.<br>
+          2. Creates and maintains <strong>relationships</strong> between all organizational resources.<br>
+          3. Helps managers in <strong>minimizing costly weaknesses</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title red">📚 Classical Organizing Theory</div>
+      <div class="explain-box">
+        <div class="arabic">النظرية الكلاسيكية للتنظيم بتتكون من 3 أجزاء رئيسية: Weber's Model، Division of Labor، والـ Structure.</div>
+      </div>
+
+      <div class="collapsible open">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🏛️ Weber's Bureaucratic Model</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="hy-box">
+            <div class="hy-header">⭐ 3 Characteristics of Bureaucracy</div>
+            <div class="hy-content">
+              1. <strong>Detailed Procedures and Rules</strong><br>
+              2. <strong>Clearly outlined Organizational Hierarchy</strong><br>
+              3. <strong>Impersonal Relationships</strong> among organization members
+            </div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Weber's Warning</div>
+            <div class="trap-content">Weber was concerned that managers were inclined to OVEREMPHASIZE bureaucracy. Bureaucracy is NOT an end in itself, but a MEANS to management system goal attainment.<br><br>Disadvantage: gives short shrift to the HUMAN VARIABLE — without appropriate emphasis on humans = formula for failure!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>✂️ Division of Labor</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="def-box">
+            <div class="def-label">📌 Definition</div>
+            <div class="def-text">Is the assignment of various portions of a particular task among a number of organization members.</div>
+            <div class="def-ar">توزيع أجزاء المهمة على أعضاء مختلفين في المؤسسة.</div>
+          </div>
+          <div class="ad-grid">
+            <div class="ad-box adv">
+              <div class="ad-title">✅ Advantages</div>
+              <ul>
+                <li>Specialization increases skill at performing a task</li>
+                <li>No time lost changing tools or locations</li>
+                <li>Workers try to make the job easier and more efficient</li>
+                <li>Workers only need to know their part (not entire process)</li>
+              </ul>
+            </div>
+            <div class="ad-box disadv">
+              <div class="ad-title">❌ Disadvantages</div>
+              <ul>
+                <li>Focuses solely on efficiency, overlooks HUMAN VARIABLE</li>
+                <li>Extremely specialized work is BORING → production rates go down</li>
+              </ul>
+            </div>
+          </div>
+          <div class="def-box">
+            <div class="def-label">📌 Coordination</div>
+            <div class="def-text">Is the orderly arrangement of group effort to provide unity of action in the pursuit of a common purpose.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🔗 Structure</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="def-box">
+            <div class="def-label">📌 Structure Definition</div>
+            <div class="def-text">Is the designated relationships among resources of the management system. Purpose: to facilitate the use of each resource as the management system attempts to attain its objectives.</div>
+          </div>
+          <div class="cards-grid">
+            <div class="card accent1">
+              <div class="card-title">Formal Structure</div>
+              <div class="card-body">The relationships among organizational resources as <strong>outlined by management</strong>.<br>موجود في الـ organization chart الرسمي.</div>
+            </div>
+            <div class="card accent2">
+              <div class="card-title">Informal Structure</div>
+              <div class="card-body">The patterns of relationships that develop because of the <strong>informal activities</strong> of organization members.<br>بيتكون بشكل طبيعي (صداقات، علاقات غير رسمية).</div>
+            </div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Final Exam Trap 2025</div>
+            <div class="trap-content">Formal organization = directed by company rules AND managers are leaders. (Both A and B → C)<br><br>Formal vs Informal: في الـ Formal، المديرين هم القادة. في الـ Informal، القادة بيتاختاروا من المجموعة.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title red">📊 Vertical Dimensioning</div>
+      <div class="explain-box">
+        <div class="arabic">الـ Vertical Dimensioning = التسلسل الهرمي في الشركة من أعلى لأسفل. بيشمل 3 مفاهيم مهمة.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Vertical Dimensioning</div>
+        <div class="def-text">The extent to which an organization uses vertical levels to separate job responsibilities.</div>
+      </div>
+      <div class="cards-grid">
+        <div class="card accent1">
+          <div class="card-title">Scalar Relationship (Chain of Command)</div>
+          <div class="card-body">Individual at TOP = most authority.<br>Individual at BOTTOM = least authority.<br>Authority scaled downward according to position.<br><br>Vertical dimensioning = directly related to scalar relationship.</div>
+        </div>
+        <div class="card accent3">
+          <div class="card-title">Unity of Command</div>
+          <div class="card-body">Is the management principle that recommends that an individual have <strong>only ONE boss</strong>.<br><br>الفيصل في الامتحان: "one boss" فقط!</div>
+        </div>
+        <div class="card accent4">
+          <div class="card-title">Span of Management</div>
+          <div class="card-body">الـ Span of Management له أسماء كتير: span of control, span of authority, span of supervision, span of responsibility.<br><br>بيقيس عدد الموظفين اللي المدير بيشرف عليهم مباشرة.</div>
+        </div>
+      </div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ HUGE Exam Trap — الأكتر غلط!</div>
+        <div class="trap-content"><strong>"Span of management refers to the number of organizational levels BELOW that of a particular manager's."</strong> → FALSE ❌<br><br>الـ Span of Management = عدد الأشخاص اللي المدير بيشرف عليهم مباشرة (not levels!). هيجي في كل امتحان تقريباً!</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ Height of Organization Chart</div>
+        <div class="hy-content">
+          • Greater height = <strong>SMALLER</strong> span of management<br>
+          • Little height = <strong>Flat</strong> organization<br>
+          • Much height = <strong>Tall</strong> organization<br>
+          • Increasing span → fewer management levels → lower salary expenses → faster decision making
+        </div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ Span Management Factors (Contingency Viewpoint)</div>
+        <div class="hy-content">Similarity of functions / Geographic continuity / Complexity of functions / Coordination / Planning</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title red">🏢 Horizontal Dimensioning & Departmentalization</div>
+      <div class="def-box">
+        <div class="def-label">📌 Horizontal Dimensioning</div>
+        <div class="def-text">The extent to which firms use lateral subdivisions or specialties within an organization.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Department</div>
+        <div class="def-text">Is a unique group of resources established by management to perform some organizational task.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Departmentalizing</div>
+        <div class="def-text">Is the process of establishing departments within the management system.</div>
+      </div>
+
+      <p style="font-size:14px;font-weight:700;color:var(--text);margin:16px 0 12px">📦 5 Types of Departmentalization:</p>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="showDeptType(this,'func')">Function</button>
+        <button class="tab-btn" onclick="showDeptType(this,'prod')">Product</button>
+        <button class="tab-btn" onclick="showDeptType(this,'geo')">Geographic</button>
+        <button class="tab-btn" onclick="showDeptType(this,'cust')">Customer</button>
+        <button class="tab-btn" onclick="showDeptType(this,'matrix')">Matrix</button>
+      </div>
+
+      <div id="dept-func" class="dept-content">
+        <div class="ad-grid">
+          <div class="ad-box adv"><div class="ad-title">✅ Function — Advantages</div><ul><li>Power of functional heads promotes consistency</li><li>Easy to assign blame/credit for a function's performance</li></ul></div>
+          <div class="ad-box disadv"><div class="ad-title">❌ Function — Disadvantages</div><ul><li>May prove difficult to coordinate between functions</li><li>Difficult to assign credit/blame when a PRODUCT performs well/poorly</li></ul></div>
+        </div>
+      </div>
+      <div id="dept-prod" class="dept-content" style="display:none">
+        <div class="ad-grid">
+          <div class="ad-box adv"><div class="ad-title">✅ Product — Advantages</div><ul><li>Allows managers to focus on the products sold</li><li>Easy to assign credit/blame on product performance</li></ul></div>
+          <div class="ad-box disadv"><div class="ad-title">❌ Product — Disadvantages</div><ul><li>May miss differences in customers or geographic regions</li><li>May be difficult to coordinate across products</li></ul></div>
+        </div>
+      </div>
+      <div id="dept-geo" class="dept-content" style="display:none">
+        <div class="ad-grid">
+          <div class="ad-box adv"><div class="ad-title">✅ Geographic — Advantages</div><ul><li>Managers can focus on various regions</li><li>Allows developing human resources by rotating managers across regions</li></ul></div>
+          <div class="ad-box disadv"><div class="ad-title">❌ Geographic — Disadvantages</div><ul><li>Difficult to coordinate between regions</li><li>Difficult to assign credit/blame based on product performance</li></ul></div>
+        </div>
+      </div>
+      <div id="dept-cust" class="dept-content" style="display:none">
+        <div class="ad-grid">
+          <div class="ad-box adv"><div class="ad-title">✅ Customer — Advantages</div><ul><li>Allows managers to focus on and cater to most important customers</li><li>Easy to assign credit/blame regarding customer relationships</li></ul></div>
+          <div class="ad-box disadv"><div class="ad-title">❌ Customer — Disadvantages</div><ul><li>Difficult to coordinate across various customers</li><li>Customers may span different products and geographic areas</li></ul></div>
+        </div>
+      </div>
+      <div id="dept-matrix" class="dept-content" style="display:none">
+        <div class="ad-grid">
+          <div class="ad-box adv"><div class="ad-title">✅ Matrix — Advantages</div><ul><li>Allows pooling human resources for short-term AND long-term projects</li><li>Allows firm to maintain FLEXIBILITY over time</li></ul></div>
+          <div class="ad-box disadv"><div class="ad-title">❌ Matrix — Disadvantages</div><ul><li>Difficult for employees to understand power structure</li><li>Difficult to prioritize responsibilities with multiple authority figures</li></ul></div>
+        </div>
+        <div class="trap-box">
+          <div class="trap-header">⚠️ Midterm Exam Trap — Matrix</div>
+          <div class="trap-content">Advantage of Matrix = "allows firms to pool human resources for short-term AND long-term projects" ✅<br>Disadvantage of Matrix = "difficult for employees — can be confusing" ✅<br><br>في Midterm: "Within a matrix structure, workers are responsible for their original activities along with project activities" → TRUE ✅</div>
+        </div>
+      </div>
+
+      <div class="hy-box" style="margin-top:14px">
+        <div class="hy-header">⭐ Fayol's Advice on Structure</div>
+        <div class="hy-content">Fayol indicated that strict adherence to a particular chain of command is NOT always advisable. Unity of Command = ONE boss (not multiple authorities).<br><br>من Final 2025: "Henri Fayol recommends that businesses establish MULTIPLE guiding authorities" → FALSE ❌ (Fayol = Unity of Command = ONE authority)</div>
+      </div>
+    </div>
+
+    <!-- QUIZ CH11 -->
+    <div class="quiz-section" id="quiz-ch11">
+      <div class="quiz-header">
+        <h3>🎯 Mini Quiz — Chapter 11</h3>
+        <div class="quiz-score-badge" id="score-ch11">0/6</div>
+      </div>
+
+      <div class="question-card" id="qch11-1">
+        <div class="q-num">سؤال 1 — True / False (Midterm + Final)</div>
+        <div class="q-text">Span of management refers to the number of organizational levels BELOW that of a particular manager's.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch11-1','T','F','quiz-ch11')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch11-1','F','F','quiz-ch11')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch11-1">❌ <strong>FALSE.</strong> Span of Management = عدد الأفراد اللي المدير بيشرف عليهم مباشرة. مش عدد المستويات تحيه!</div>
+      </div>
+
+      <div class="question-card" id="qch11-2">
+        <div class="q-num">سؤال 2 — True / False (Midterm 2022)</div>
+        <div class="q-text">Vertical dimensioning is directly related to the concept of the scalar relationship (chain of command).</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch11-2','T','T','quiz-ch11')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch11-2','F','T','quiz-ch11')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch11-2">✅ <strong>TRUE.</strong> الـ Vertical Dimensioning مرتبط مباشرة بالـ Scalar Relationship (chain of command).</div>
+      </div>
+
+      <div class="question-card" id="qch11-3">
+        <div class="q-num">سؤال 3 — MCQ (Midterm 2022)</div>
+        <div class="q-text">Unity of command is the management principle that recommends that ________.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch11-3','a','c','quiz-ch11')"><span class="opt-letter">A</span><span class="opt-label">All managers share the same goals</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-3','b','c','quiz-ch11')"><span class="opt-letter">B</span><span class="opt-label">All employees should accept their formal leaders</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-3','c','c','quiz-ch11')"><span class="opt-letter">C</span><span class="opt-label">An individual have only one boss</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-3','d','c','quiz-ch11')"><span class="opt-letter">D</span><span class="opt-label">The organizing system be consistent with organizational plans</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch11-3">✅ <strong>C صح.</strong> Unity of Command = "one boss" فقط!</div>
+      </div>
+
+      <div class="question-card" id="qch11-4">
+        <div class="q-num">سؤال 4 — True / False (Midterm 2022)</div>
+        <div class="q-text">Bureaucracy can be characterized as a management system with detailed procedures, rules, and a clearly outlined organizational hierarchy with impersonal relationships among organization members.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch11-4','T','T','quiz-ch11')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch11-4','F','T','quiz-ch11')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch11-4">✅ <strong>TRUE.</strong> هي التعريف الكامل الصح لـ Bureaucracy عند Weber.</div>
+      </div>
+
+      <div class="question-card" id="qch11-5">
+        <div class="q-num">سؤال 5 — MCQ (Midterm 2022)</div>
+        <div class="q-text">Which of the following is an ADVANTAGE of departmentalizing by matrix?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch11-5','a','e','quiz-ch11')"><span class="opt-letter">A</span><span class="opt-label">It clarifies the power structure within the firm.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-5','b','e','quiz-ch11')"><span class="opt-letter">B</span><span class="opt-label">It helps employees prioritize responsibilities.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-5','c','e','quiz-ch11')"><span class="opt-letter">C</span><span class="opt-label">It facilitates coordination across projects.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-5','d','e','quiz-ch11')"><span class="opt-letter">D</span><span class="opt-label">It allows firms to achieve unity of command.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-5','e','e','quiz-ch11')"><span class="opt-letter">E</span><span class="opt-label">It allows firms to pool human resources for short-term and long-term projects.</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch11-5">✅ <strong>E صح.</strong> A,B = دي مشاكل في Matrix مش مزايا. E = الميزة الحقيقية.</div>
+      </div>
+
+      <div class="question-card" id="qch11-6">
+        <div class="q-num">سؤال 6 — MCQ (Midterm 2022)</div>
+        <div class="q-text">Which of the following is a DISADVANTAGE of division of labor?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch11-6','a','b','quiz-ch11')"><span class="opt-letter">A</span><span class="opt-label">It makes the work more difficult.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-6','b','b','quiz-ch11')"><span class="opt-letter">B</span><span class="opt-label">It overlooks the human variable in organizations.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-6','c','b','quiz-ch11')"><span class="opt-letter">C</span><span class="opt-label">It makes work more time-consuming and inefficient.</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch11-6','d','b','quiz-ch11')"><span class="opt-letter">D</span><span class="opt-label">It prevents workers from specializing.</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch11-6">✅ <strong>B صح.</strong> Division of Labor بتتجاهل الـ human variable وبتركز بس على efficiency. وده بيخلي العمل مليان ومؤدي لانخفاض الإنتاجية.</div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="quiz-btn primary" onclick="submitQuiz('quiz-ch11','score-ch11',6)">✅ تحقق</button>
+        <button class="quiz-btn secondary" onclick="resetQuiz('quiz-ch11','score-ch11')">🔄 إعادة</button>
+      </div>
+      <div class="quiz-result" id="result-quiz-ch11"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHAPTER 13 — HUMAN RESOURCE MANAGEMENT
+══════════════════════════════════════ -->
+<div class="chapter" id="ch13">
+  <div class="chapter-header" onclick="toggleChapter('ch13')">
+    <div class="ch-num" style="background:linear-gradient(135deg,#38b2ac,#667eea);color:#fff">13</div>
+    <div class="ch-title">
+      <h2>Chapter 13 — Human Resource Management</h2>
+      <p>Recruitment, Selection, Training, Performance Appraisal</p>
+    </div>
+    <div class="ch-toggle">▾</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title teal">👥 What is HRM?</div>
+      <div class="def-box">
+        <div class="def-label">📌 Appropriate Human Resources</div>
+        <div class="def-text">The individuals within the organization who make a valuable contribution to management system goal attainment.</div>
+        <div class="def-ar">الموظفين اللي بيساهموا بشكل مفيد في تحقيق أهداف المؤسسة.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Inappropriate Human Resources</div>
+        <div class="def-text">The individuals within the organization who DON'T make a valuable contribution to management system goal attainment.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title teal">🔍 Step 1: Recruitment</div>
+      <div class="explain-box">
+        <div class="arabic">Recruitment = الخطوة الأولى قبل الموظف يانضم للشركة. الهدف: جيب ناس كتير، واختار منهم.</div>
+      </div>
+      <div class="def-box">
+        <div class="def-label">📌 Recruitment</div>
+        <div class="def-text">Is the initial attraction and screening of the supply of prospective human resources available to fill a position. Purpose: to narrow a large field of prospective employees to a relatively small group from which someone will be hired.</div>
+      </div>
+      <div class="trap-box">
+        <div class="trap-header">⚠️ Midterm Trap — Recruitment vs Training</div>
+        <div class="trap-content">"Recruitment is the process of developing qualities in human resources that will enable them to be more productive" → FALSE ❌<br><br>ده تعريف الـ <strong>Training</strong>! مش Recruitment.<br>Recruitment = initial attraction and screening (الاستقطاب).</div>
+      </div>
+
+      <div class="collapsible open">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>💼 Knowing the Job: Job Analysis, Description, Specification</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="def-box">
+            <div class="def-label">📌 Job Analysis</div>
+            <div class="def-text">Technique commonly used to gain understanding of the job with aim of determining a job description and a job specification.</div>
+            <div class="def-ar">بتحدد الوظيفة وما يتطلبه شغلها.</div>
+          </div>
+          <div class="def-box">
+            <div class="def-label">📌 Job Description</div>
+            <div class="def-text">Is a list of specific ACTIVITIES that must be performed by whoever holds the position.</div>
+            <div class="def-ar">قائمة بالأنشطة والمهام المطلوبة في الوظيفة نفسها.</div>
+          </div>
+          <div class="def-box">
+            <div class="def-label">📌 Job Specification</div>
+            <div class="def-text">Is a list of specific CHARACTERISTICS of the individual who should be hired for the job.</div>
+            <div class="def-ar">قائمة بالصفات والمؤهلات المطلوبة في الشخص نفسه.</div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Super Common Exam Trap!</div>
+            <div class="trap-content"><strong>Job Description</strong> = الوظيفة (what the JOB requires — activities)<br><strong>Job Specification</strong> = الشخص (what the PERSON needs — characteristics)<br><br>Midterm: "A job description refers to the characteristics of the individual who should be hired" → FALSE ❌ (ده Job Specification!)<br><br>من Midterm: "Physical effort needed, Equipment used, Job responsibilities" = Job Description ✅<br>"Educational qualifications, Experience required" = Job Specification ✅</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🏢 Sources Inside the Organization</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="hy-box">
+            <div class="hy-header">⭐ Promotion from Within — Advantages</div>
+            <div class="hy-content">1. Building employee morale<br>2. Encouraging employees to work harder<br>3. Attracting employees to STAY with the organization</div>
+          </div>
+          <div class="def-box">
+            <div class="def-label">📌 Human Resource Inventory</div>
+            <div class="def-text">Consists of information about the characteristics of organization members (Past Performance and Future Potential). Objective: keep management up to date about possibilities for filling a position from within.</div>
+          </div>
+          <div class="hy-box">
+            <div class="hy-header">⭐ Wikstrom's 3 HRM Forms</div>
+            <div class="hy-content">
+              1. <strong>Management Inventory Card</strong> — employee organizational history + how he might be used in the future<br>
+              2. <strong>Position Replacement Form</strong> — position-centered information (not people-centered)<br>
+              3. <strong>Management Manpower Replacement Chart</strong> — composite view of significant individuals for HR planning
+            </div>
+          </div>
+          <div class="def-box">
+            <div class="def-label">📌 Succession Planning</div>
+            <div class="def-text">Is the process of outlining who will follow whom in various organizational positions.</div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Final Exam Trap 2025</div>
+            <div class="trap-content">"Wikstrom's human resource inventory forms are meant to be used EXCLUSIVELY for filling MANAGERIAL positions and cannot be used for filling nonmanagerial positions." → FALSE ❌<br><br>Wikstrom's forms are for planning purposes generally, not exclusively managerial.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🌐 Sources Outside the Organization</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="cards-grid">
+            <div class="card accent1"><div class="card-icon">🏢</div><div class="card-title">Competitors</div><div class="card-body">Individual already knows the business, competitor paid for training, weakens competitor</div></div>
+            <div class="card accent2"><div class="card-icon">🏛️</div><div class="card-title">Employment Agencies</div><div class="card-body">Help people and organizations match (Public & Private)</div></div>
+            <div class="card accent3"><div class="card-icon">📰</div><div class="card-title">Readers of Certain Publications</div><div class="card-body">Advertisement in suitable publication based on position level</div></div>
+            <div class="card accent4"><div class="card-icon">🎓</div><div class="card-title">Educational Institutions</div><div class="card-body">Interview students close to graduation time</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>⚖️ Knowing the Law & Affirmative Action</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="def-box">
+            <div class="def-label">📌 EEOC — Equal Employment Opportunity Commission</div>
+            <div class="def-text">Enforces federal laws prohibiting discrimination on the basis of race, color, religion, sex, and national origin in recruitment, hiring, firing, layoffs, and all other employment practices.</div>
+          </div>
+          <div class="def-box">
+            <div class="def-label">📌 Affirmative Action Program</div>
+            <div class="def-text">Is to eliminate barriers and increase opportunities for the purpose of increasing the utilization of underutilized and/or disadvantaged individuals.</div>
+            <div class="def-ar">برنامج لإزالة العقبات وزيادة الفرص للفئات المحرومة.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title teal">✅ Step 2: Selection</div>
+      <div class="def-box">
+        <div class="def-label">📌 Selection</div>
+        <div class="def-text">Choosing an individual to hire from all those who have been recruited. It is dependent on the recruitment step. Each stage reduces the total group until one individual is hired.</div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🧪 Selection Tools — Testing</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="cards-grid">
+            <div class="card accent1"><div class="card-title">Aptitude Tests</div><div class="card-body">Measure the POTENTIAL of an individual to perform a task (General Intelligence, Special Abilities)</div></div>
+            <div class="card accent2"><div class="card-title">Achievement Tests</div><div class="card-body">Measure the level of SKILL or KNOWLEDGE an individual possesses (Typing & Keyboarding Tests)</div></div>
+            <div class="card accent3"><div class="card-title">Vocational Interest Tests</div><div class="card-body">Measure an individual's INTEREST in performing various kinds of jobs</div></div>
+            <div class="card accent4"><div class="card-title">Personality Tests</div><div class="card-body">Describe an individual's personality dimensions (emotional maturity, honesty, objectivity)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🏆 Assessment Centers</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="def-box">
+            <div class="def-label">📌 Assessment Centers</div>
+            <div class="def-text">A PROGRAM (not a place) in which participants engage in individual and group exercises constructed to simulate important activities at the organizational levels to which they aspire.</div>
+            <div class="def-ar">برنامج (مش مكان) — بيشوف إزاي الموظف بيتصرف في مواقف محاكية للشغل الحقيقي.</div>
+          </div>
+          <p style="font-size:13px;color:var(--text2)">Criteria assessed: oral communication, conflict resolution, leadership, persuasion, problem solving.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title teal">📚 Step 3: Training</div>
+      <div class="def-box">
+        <div class="def-label">📌 Training</div>
+        <div class="def-text">The process of developing qualities in human resources that will enable them to be more productive and thus contribute more to organizational goal attainment. Purpose: To increase the productivity of employees by influencing their behavior.</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ Training Steps (4 Steps)</div>
+        <div class="hy-content">1. Determining Training Needs → 2. Designing the Training Program → 3. Administering the Training Program → 4. Evaluating the Training Program</div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🎤 Techniques for TRANSMITTING Information</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="cards-grid">
+            <div class="card accent1">
+              <div class="card-title">Lectures</div>
+              <div class="card-body">One-way communication — instructor orally presents to group.<br>✅ Maximum information in given time<br>❌ No opportunity to clarify/check understanding/practice. Minimal value for attitudinal change.</div>
+            </div>
+            <div class="card accent3">
+              <div class="card-title">Programmed Learning</div>
+              <div class="card-body">Instructing WITHOUT human instructor. Small parts of info + trainee checks own answers.<br>✅ Computerized, learn at own pace, immediate feedback<br>❌ No one to answer confused learner's questions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>🛠️ Techniques for DEVELOPING Skills</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <div class="cards-grid">
+            <div class="card accent4">
+              <div class="card-title">On-The-Job</div>
+              <div class="card-body">
+                <strong>Coaching:</strong> Direct critiquing of how well individual is performing<br>
+                <strong>Position Rotation:</strong> Moving individual job-to-job (understand whole organization)<br>
+                <strong>Special Project Committees:</strong> Assign specific task for experience in designated area
+              </div>
+            </div>
+            <div class="card accent5">
+              <div class="card-title">Classroom</div>
+              <div class="card-body">
+                <strong>Management Games:</strong> Small groups make and evaluate management decisions<br>
+                <strong>Role-playing:</strong> Acting out people-oriented problems that must be solved
+              </div>
+            </div>
+          </div>
+          <div class="trap-box">
+            <div class="trap-header">⚠️ Midterm Trap</div>
+            <div class="trap-content">"________ is an on-the-job training technique that involves direct critiquing of how well an individual is performing a job."<br>→ الإجابة: <strong>Coaching</strong> ✅ (مش Programmed Learning ولا Position Rotation!)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title teal">📊 Performance Appraisal</div>
+      <div class="def-box">
+        <div class="def-label">📌 Performance Appraisal (Review/Evaluation)</div>
+        <div class="def-text">The process of reviewing individuals' past productive activity to evaluate the contribution they have made toward attaining management system objectives. Purpose: To furnish feedback to organization members about how they can become more productive and useful to the organization in its quest for quality.</div>
+      </div>
+      <div class="hy-box">
+        <div class="hy-header">⭐ Why Use Performance Appraisals?</div>
+        <div class="hy-content">
+          1. Provide systematic judgments to support salary increases, promotions, transfers, demotions, terminations<br>
+          2. Tell subordinates how they are doing and suggest needed changes<br>
+          3. Furnish basis for coaching and counseling by superiors
+        </div>
+      </div>
+      <div class="collapsible">
+        <div class="collapsible-header" onclick="toggleCollapsible(this)">
+          <h4>⚠️ Potential Weaknesses of Performance Appraisals</h4>
+          <span class="c-icon">▾</span>
+        </div>
+        <div class="collapsible-body">
+          <ul class="styled-list">
+            <li><span class="bullet bullet-red"></span>Focus employees on short-term rewards rather than long-run success</li>
+            <li><span class="bullet bullet-red"></span>Viewed as a reward-punishment situation</li>
+            <li><span class="bullet bullet-red"></span>Emphasis on completing paperwork rather than critiquing individual performance</li>
+            <li><span class="bullet bullet-red"></span>Individuals view the process as unfair or biased</li>
+            <li><span class="bullet bullet-red"></span>Subordinates react negatively when evaluators offer unfavorable comments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ CH13 -->
+    <div class="quiz-section" id="quiz-ch13">
+      <div class="quiz-header">
+        <h3>🎯 Mini Quiz — Chapter 13</h3>
+        <div class="quiz-score-badge" id="score-ch13">0/6</div>
+      </div>
+
+      <div class="question-card" id="qch13-1">
+        <div class="q-num">سؤال 1 — True / False (Midterm 2022)</div>
+        <div class="q-text">Recruitment is the process of developing qualities in human resources that will enable them to be more productive and thus contribute more to organizational goal attainment.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch13-1','T','F','quiz-ch13')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch13-1','F','F','quiz-ch13')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch13-1">❌ <strong>FALSE.</strong> ده تعريف الـ Training مش Recruitment. Recruitment = initial attraction and screening.</div>
+      </div>
+
+      <div class="question-card" id="qch13-2">
+        <div class="q-num">سؤال 2 — True / False (Midterm 2022)</div>
+        <div class="q-text">A job description refers to the characteristics of the individual who should be hired for the job.</div>
+        <div class="tf-btns">
+          <button class="tf-btn" onclick="answerTF('qch13-2','T','F','quiz-ch13')">True ✓</button>
+          <button class="tf-btn" onclick="answerTF('qch13-2','F','F','quiz-ch13')">False ✗</button>
+        </div>
+        <div class="q-explanation" id="exp-qch13-2">❌ <strong>FALSE.</strong> ده تعريف Job Specification. Job Description = list of specific ACTIVITIES for the position.</div>
+      </div>
+
+      <div class="question-card" id="qch13-3">
+        <div class="q-num">سؤال 3 — MCQ (Midterm 2022)</div>
+        <div class="q-text">Which of the following is the FIRST step in providing appropriate human resources for an organization?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch13-3','a','c','quiz-ch13')"><span class="opt-letter">A</span><span class="opt-label">Selection</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-3','b','c','quiz-ch13')"><span class="opt-letter">B</span><span class="opt-label">Orientation</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-3','c','c','quiz-ch13')"><span class="opt-letter">C</span><span class="opt-label">Recruitment</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-3','d','c','quiz-ch13')"><span class="opt-letter">D</span><span class="opt-label">Training</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch13-3">✅ <strong>C صح — Recruitment.</strong> هي أول خطوة قبل انضمام الموظف. بعدها Selection ثم Training.</div>
+      </div>
+
+      <div class="question-card" id="qch13-4">
+        <div class="q-num">سؤال 4 — MCQ (Midterm 2022)</div>
+        <div class="q-text">________ is an on-the-job training technique that involves DIRECT CRITIQUING of how well an individual is performing a job.</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch13-4','a','b','quiz-ch13')"><span class="opt-letter">A</span><span class="opt-label">Programmed learning</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-4','b','b','quiz-ch13')"><span class="opt-letter">B</span><span class="opt-label">Coaching</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-4','c','b','quiz-ch13')"><span class="opt-letter">C</span><span class="opt-label">Lecturing</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-4','d','b','quiz-ch13')"><span class="opt-letter">D</span><span class="opt-label">Position rotation</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch13-4">✅ <strong>B = Coaching.</strong> A = Programmed Learning = transmitting info. D = Position Rotation = move from job to job.</div>
+      </div>
+
+      <div class="question-card" id="qch13-5">
+        <div class="q-num">سؤال 5 — MCQ</div>
+        <div class="q-text">Which of the following items is likely to be found in a JOB DESCRIPTION?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch13-5','a','b','quiz-ch13')"><span class="opt-letter">A</span><span class="opt-label">Educational qualifications desired</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-5','b','b','quiz-ch13')"><span class="opt-letter">B</span><span class="opt-label">Job responsibilities</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-5','c','b','quiz-ch13')"><span class="opt-letter">C</span><span class="opt-label">Experience required</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-5','d','b','quiz-ch13')"><span class="opt-letter">D</span><span class="opt-label">Personal characteristics desired</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch13-5">✅ <strong>B = Job responsibilities.</strong> A,C,D = دي من Job Specification (خصائص الشخص). Job Description = الأنشطة والمسؤوليات.</div>
+      </div>
+
+      <div class="question-card" id="qch13-6">
+        <div class="q-num">سؤال 6 — MCQ (Final 2025)</div>
+        <div class="q-text">Which term refers to the process of evaluating and improving employee performance?</div>
+        <div class="q-options">
+          <div class="q-opt" onclick="answerMCQ('qch13-6','a','b','quiz-ch13')"><span class="opt-letter">A</span><span class="opt-label">Compensation Management</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-6','b','b','quiz-ch13')"><span class="opt-letter">B</span><span class="opt-label">Performance Appraisal</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-6','c','b','quiz-ch13')"><span class="opt-letter">C</span><span class="opt-label">Employee Engagement</span></div>
+          <div class="q-opt" onclick="answerMCQ('qch13-6','d','b','quiz-ch13')"><span class="opt-letter">D</span><span class="opt-label">Succession Plan</span></div>
+        </div>
+        <div class="q-explanation" id="exp-qch13-6">✅ <strong>B = Performance Appraisal.</strong> هي عملية تقييم أداء الموظفين وتحسينه.</div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="quiz-btn primary" onclick="submitQuiz('quiz-ch13','score-ch13',6)">✅ تحقق</button>
+        <button class="quiz-btn secondary" onclick="resetQuiz('quiz-ch13','score-ch13')">🔄 إعادة</button>
+      </div>
+      <div class="quiz-result" id="result-quiz-ch13"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HIGH-YIELD SUMMARY
+══════════════════════════════════════ -->
+<div class="summary-section" id="summary">
+  <h2>⭐ High-Yield Summary</h2>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-icon">📋</div><div class="tip-text"><strong>4 Management Functions:</strong> Planning → Organizing → Influencing → Controlling. بيكملوا بعض وليسوا unrelated!</div></div>
+    <div class="tip-card"><div class="tip-icon">⚖️</div><div class="tip-text"><strong>Effectiveness = Right Things.</strong> Efficiency = Things Right. (Effect = Right, Effici = Right way)</div></div>
+    <div class="tip-card"><div class="tip-icon">🔁</div><div class="tip-text"><strong>Programmed = Routine/Repetitive.</strong> Non-programmed = ONE-SHOT. (الغلطة الأكتر!)</div></div>
+    <div class="tip-card"><div class="tip-icon">🏁</div><div class="tip-text"><strong>Last step in Decision Making = Feedback.</strong> Implementation = step 4. Feedback = step 5 (الأخيرة!).</div></div>
+    <div class="tip-card"><div class="tip-icon">👁️</div><div class="tip-text"><strong>Conceptual Skills = See org as WHOLE.</strong> Human Skills = Work WITH people. Technical = Specialized knowledge.</div></div>
+    <div class="tip-card"><div class="tip-icon">📊</div><div class="tip-text"><strong>Span of Management ≠ levels below!</strong> = عدد الموظفين المشرف عليهم مباشرة.</div></div>
+    <div class="tip-card"><div class="tip-icon">👔</div><div class="tip-text"><strong>Job Description = Activities.</strong> Job Specification = Characteristics of person. (الفرق دا بيجي دايماً!)</div></div>
+    <div class="tip-card"><div class="tip-icon">📝</div><div class="tip-text"><strong>Nominal Group = Face-to-face + Secret Ballot.</strong> Delphi = Anonymous + No face-to-face + ends at Consensus.</div></div>
+    <div class="tip-card"><div class="tip-icon">🛡️</div><div class="tip-text"><strong>Protective purpose = Minimize Risk.</strong> Affirmative purpose = Increase Success. (اتنين مختلفين!)</div></div>
+    <div class="tip-card"><div class="tip-icon">🧮</div><div class="tip-text"><strong>EV = I × P.</strong> مثال: I=$57,500 × P=0.3 = $17,250. بسيطة!</div></div>
+    <div class="tip-card"><div class="tip-icon">🏛️</div><div class="tip-text"><strong>Unity of Command = ONE boss.</strong> Scalar Relationship = chain of command من فوق لتحت.</div></div>
+    <div class="tip-card"><div class="tip-icon">🎓</div><div class="tip-text"><strong>Training first step = Recruitment.</strong> مش Training نفسها! Recruitment → Selection → Training.</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     KEY DEFINITIONS
+══════════════════════════════════════ -->
+<div class="summary-section" id="definitions">
+  <h2>📝 Most Important Definitions</h2>
+  <ul class="def-list">
+    <li><span class="def-term">Management</span><span class="def-meaning">The process of reaching organizational goals by working with and through people and other organizational resources.</span></li>
+    <li><span class="def-term">Planning</span><span class="def-meaning">The process of determining how the organization can get where it wants to go, and what it will do to accomplish its objectives.</span></li>
+    <li><span class="def-term">Organizing</span><span class="def-meaning">The process of establishing orderly uses for resources within the management system.</span></li>
+    <li><span class="def-term">Influencing</span><span class="def-meaning">Guiding people activities in appropriate directions — motivating, leading, directing, or actuating.</span></li>
+    <li><span class="def-term">Controlling</span><span class="def-meaning">Measuring organization performance, comparing to planned standards, and applying improving changes.</span></li>
+    <li><span class="def-term">Managerial Effectiveness</span><span class="def-meaning">Management's use of organizational resources in meeting organizational goals — doing the RIGHT things.</span></li>
+    <li><span class="def-term">Managerial Efficiency</span><span class="def-meaning">The proportion of total organizational resources that contribute to productivity — doing things RIGHT.</span></li>
+    <li><span class="def-term">Decision</span><span class="def-meaning">A choice made between two or more available alternatives.</span></li>
+    <li><span class="def-term">Programmed Decision</span><span class="def-meaning">Routine and repetitive decision.</span></li>
+    <li><span class="def-term">Non-programmed Decision</span><span class="def-meaning">One-shot decision (unique, non-recurring).</span></li>
+    <li><span class="def-term">Risk</span><span class="def-meaning">Situations in which statistical probabilities can be attributed to alternative potential outcomes.</span></li>
+    <li><span class="def-term">Uncertainty</span><span class="def-meaning">Situations where the probability that a particular outcome will occur is NOT known in advance.</span></li>
+    <li><span class="def-term">Consensus</span><span class="def-meaning">An agreement on a decision by all the individuals involved in making that decision.</span></li>
+    <li><span class="def-term">Unity of Command</span><span class="def-meaning">The management principle that recommends that an individual have only one boss.</span></li>
+    <li><span class="def-term">Span of Management</span><span class="def-meaning">The number of individuals a manager directly supervises (also called span of control/authority/supervision).</span></li>
+    <li><span class="def-term">Job Description</span><span class="def-meaning">A list of specific activities that must be performed by whoever holds the position.</span></li>
+    <li><span class="def-term">Job Specification</span><span class="def-meaning">A list of specific characteristics of the individual who should be hired for the job.</span></li>
+    <li><span class="def-term">Recruitment</span><span class="def-meaning">The initial attraction and screening of the supply of prospective human resources available to fill a position.</span></li>
+    <li><span class="def-term">Training</span><span class="def-meaning">The process of developing qualities in human resources that will enable them to be more productive and contribute more to organizational goal attainment.</span></li>
+    <li><span class="def-term">Performance Appraisal</span><span class="def-meaning">The process of reviewing individuals' past productive activity to evaluate their contribution toward management system objectives.</span></li>
+    <li><span class="def-term">Division of Labor</span><span class="def-meaning">The assignment of various portions of a particular task among a number of organization members.</span></li>
+    <li><span class="def-term">Coordination</span><span class="def-meaning">The orderly arrangement of group effort to provide unity of action in the pursuit of a common purpose.</span></li>
+    <li><span class="def-term">Structure (Organizational)</span><span class="def-meaning">The designated relationships among resources of the management system.</span></li>
+    <li><span class="def-term">MBO</span><span class="def-meaning">Management By Objectives — all individuals assigned objectives, periodic performance reviews, rewards given.</span></li>
+    <li><span class="def-term">SMART Objectives</span><span class="def-meaning">Specific, Measurable, Attainable, Relevant, Time-bound.</span></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════
+     FINAL MIXED QUIZ
+══════════════════════════════════════ -->
+<div id="final-quiz-section">
+  <h2>🎯 Final Mixed Quiz</h2>
+  <p class="subtitle">أسئلة من امتحانات الـ Midterm 2022 والـ Final 2025 — اختبر نفسك!</p>
+
+  <div class="quiz-section" id="quiz-final" style="background:transparent;border:none;padding:0">
+    <div class="quiz-header">
+      <h3>📋 Mixed Exam Questions</h3>
+      <div class="quiz-score-badge" id="score-final">0/15</div>
+    </div>
+
+    <div class="question-card" id="qf-1">
+      <div class="q-num">سؤال 1 — True/False (Final 2025)</div>
+      <div class="q-text">Controlling does not highlight the deviations in the process.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="answerTF('qf-1','T','F','quiz-final')">True ✓</button>
+        <button class="tf-btn" onclick="answerTF('qf-1','F','F','quiz-final')">False ✗</button>
+      </div>
+      <div class="q-explanation" id="exp-qf-1">❌ <strong>FALSE.</strong> Controlling DOES highlight deviations — ده في صميم وظيفتها: measure, compare, find deviations, correct.</div>
+    </div>
+
+    <div class="question-card" id="qf-2">
+      <div class="q-num">سؤال 2 — True/False (Final 2025)</div>
+      <div class="q-text">Human skills, unlike technical skills, involve the ability to see the organization as a whole.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="answerTF('qf-2','T','F','quiz-final')">True ✓</button>
+        <button class="tf-btn" onclick="answerTF('qf-2','F','F','quiz-final')">False ✗</button>
+      </div>
+      <div class="q-explanation" id="exp-qf-2">❌ <strong>FALSE.</strong> Ability to see org as whole = Conceptual Skills (مش Human Skills). Human = work WITH people.</div>
+    </div>
+
+    <div class="question-card" id="qf-3">
+      <div class="q-num">سؤال 3 — True/False (Final 2025)</div>
+      <div class="q-text">A programmed decision is typically a one-shot structured decision.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="answerTF('qf-3','T','F','quiz-final')">True ✓</button>
+        <button class="tf-btn" onclick="answerTF('qf-3','F','F','quiz-final')">False ✗</button>
+      </div>
+      <div class="q-explanation" id="exp-qf-3">❌ <strong>FALSE.</strong> Programmed = routine and repetitive. One-shot = NON-programmed!</div>
+    </div>
+
+    <div class="question-card" id="qf-4">
+      <div class="q-num">سؤال 4 — MCQ (Final 2025)</div>
+      <div class="q-text">Planning is ________.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-4','a','b','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">The last function of the manager</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-4','b','b','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Primary/First function of the manager</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-4','c','b','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Both A and B</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-4','d','b','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">None of the options is correct</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-4">✅ <strong>B صح.</strong> Planning = Primary/First function. مش Last.</div>
+    </div>
+
+    <div class="question-card" id="qf-5">
+      <div class="q-num">سؤال 5 — MCQ (Final 2025)</div>
+      <div class="q-text">________ is the management function through which managers compare present performance to preestablished performance standards.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-5','a','c','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Organizing</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-5','b','c','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Influencing</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-5','c','c','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Controlling</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-5','d','c','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Monitoring</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-5">✅ <strong>C = Controlling.</strong> هي اللي بتقارن الأداء الفعلي بالمعايير المحددة.</div>
+    </div>
+
+    <div class="question-card" id="qf-6">
+      <div class="q-num">سؤال 6 — MCQ (Final 2025)</div>
+      <div class="q-text">Controlling function brings the management cycle back to the ________.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-6','a','c','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Organising function</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-6','b','c','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Directing function</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-6','c','c','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Planning function</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-6','d','c','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">None of the above</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-6">✅ <strong>C = Planning.</strong> الـ Management cycle: Planning → Organizing → Influencing → Controlling → ترجع لـ Planning.</div>
+    </div>
+
+    <div class="question-card" id="qf-7">
+      <div class="q-num">سؤال 7 — MCQ (Midterm 2022)</div>
+      <div class="q-text">A ________ is an agreement on a decision by all the individuals involved in making the decision.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-7','a','b','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Law</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-7','b','b','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Consensus</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-7','c','b','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Fiat</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-7','d','b','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Declaration</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-7">✅ <strong>B = Consensus.</strong> اتفاق جميع المعنيين على قرار واحد.</div>
+    </div>
+
+    <div class="question-card" id="qf-8">
+      <div class="q-num">سؤال 8 — MCQ (Midterm 2022)</div>
+      <div class="q-text">The ________ of an organization refers to the extent to which firms use lateral subdivisions or specialties within an organization.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-8','a','b','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Laddering</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-8','b','b','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Horizontal dimensioning</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-8','c','b','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Vertical integration</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-8','d','b','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Vertical dimensioning</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-8">✅ <strong>B = Horizontal dimensioning.</strong> الجانبي/الأفقي = lateral subdivisions/departments.</div>
+    </div>
+
+    <div class="question-card" id="qf-9">
+      <div class="q-num">سؤال 9 — MCQ (Final 2025)</div>
+      <div class="q-text">Which of the following features is of Formal organization?</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-9','a','c','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Directed by company rules and regulations</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-9','b','c','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Managers are leaders</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-9','c','c','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Both A and B</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-9','d','c','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">None of these</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-9">✅ <strong>C = Both A and B.</strong> الـ Formal Organization = directed by rules + managers are leaders.</div>
+    </div>
+
+    <div class="question-card" id="qf-10">
+      <div class="q-num">سؤال 10 — MCQ (Final 2025)</div>
+      <div class="q-text">In HRM, what does the term "training and development" refer to?</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-10','a','c','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Evaluating Employee Performance</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-10','b','c','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Improving Workplace Decor</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-10','c','c','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Enhancing Employee Skills and Knowledge</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-10','d','c','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Assessing Compensation and Benefits</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-10">✅ <strong>C صح.</strong> Training = تطوير skills وknowledge الموظفين لزيادة الإنتاجية.</div>
+    </div>
+
+    <div class="question-card" id="qf-11">
+      <div class="q-num">سؤال 11 — True/False (Final 2025)</div>
+      <div class="q-text">Span of management refers to the number of organizational levels below that of a particular manager's.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="answerTF('qf-11','T','F','quiz-final')">True ✓</button>
+        <button class="tf-btn" onclick="answerTF('qf-11','F','F','quiz-final')">False ✗</button>
+      </div>
+      <div class="q-explanation" id="exp-qf-11">❌ <strong>FALSE.</strong> Span of Management = عدد الأشخاص اللي المدير بيشرف عليهم مباشرة. مش عدد المستويات!</div>
+    </div>
+
+    <div class="question-card" id="qf-12">
+      <div class="q-num">سؤال 12 — MCQ (Final 2025)</div>
+      <div class="q-text">Which of the following is an error managers make during the PLANNING stage of management?</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-12','a','c','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Not establishing departments appropriately</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-12','b','c','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Not emphasizing coordination of organization members</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-12','c','c','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Not exploring enough viable alternatives for reaching objectives</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-12','d','c','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Not monitoring progress in carrying out plans</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-12">✅ <strong>C صح.</strong> A,B = أخطاء Organizing. D = خطأ Controlling. C = Planning error (مش بتبحث عن بدائل كافية).</div>
+    </div>
+
+    <div class="question-card" id="qf-13">
+      <div class="q-num">سؤال 13 — MCQ (Final 2025)</div>
+      <div class="q-text">Planning establishes a ground standard for ________.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-13','a','a','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Controlling</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-13','b','a','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Directing</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-13','c','a','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Staffing</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-13','d','a','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Organizing</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-13">✅ <strong>A = Controlling.</strong> Planning بتضع الأهداف والمعايير اللي Controlling بتقيس عليها الأداء.</div>
+    </div>
+
+    <div class="question-card" id="qf-14">
+      <div class="q-num">سؤال 14 — MCQ (Final 2025)</div>
+      <div class="q-text">Which HRM function is responsible for recruiting and selecting employees?</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-14','a','c','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Compensation and Benefits</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-14','b','c','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Employee Relations</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-14','c','c','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Recruitment and Selection</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-14','d','c','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Training and Development</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-14">✅ <strong>C صح.</strong> Recruitment and Selection هي المسؤولة عن جلب الموظفين واختيارهم.</div>
+    </div>
+
+    <div class="question-card" id="qf-15">
+      <div class="q-num">سؤال 15 — MCQ (Final 2025)</div>
+      <div class="q-text">________ can be defined as guiding the activities of organization members in appropriate directions.</div>
+      <div class="q-options">
+        <div class="q-opt" onclick="answerMCQ('qf-15','a','b','quiz-final')"><span class="opt-letter">A</span><span class="opt-label">Organizing</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-15','b','b','quiz-final')"><span class="opt-letter">B</span><span class="opt-label">Influencing</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-15','c','b','quiz-final')"><span class="opt-letter">C</span><span class="opt-label">Controlling</span></div>
+        <div class="q-opt" onclick="answerMCQ('qf-15','d','b','quiz-final')"><span class="opt-letter">D</span><span class="opt-label">Monitoring</span></div>
+      </div>
+      <div class="q-explanation" id="exp-qf-15">✅ <strong>B = Influencing.</strong> Guiding activities in appropriate directions = Influencing (motivating, leading, directing).</div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="quiz-btn primary" onclick="submitQuiz('quiz-final','score-final',15)">✅ تحقق من الإجابات الكلية</button>
+      <button class="quiz-btn secondary" onclick="resetQuiz('quiz-final','score-final')">🔄 إعادة المحاولة</button>
+    </div>
+    <div class="quiz-result" id="result-quiz-final"></div>
+  </div>
+</div>
+
+</div><!-- end #main -->
+
+<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const sc = doc.scrollTop;
+  const h = doc.scrollHeight - doc.clientHeight;
+  document.getElementById('progress-bar').style.width = (sc / h * 100) + '%';
+  const btn = document.getElementById('back-to-top');
+  if(sc > 300) btn.classList.add('show'); else btn.classList.remove('show');
+});
+
+// ── SIDEBAR ──
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('show');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+
+// ── MODE ──
+function setMode(m){
+  document.body.className = m + '-mode';
+  document.getElementById('study-btn').classList.toggle('active', m === 'study');
+  document.getElementById('test-btn').classList.toggle('active', m === 'test');
+}
+
+// ── CHAPTER TOGGLE ──
+function toggleChapter(id){
+  const ch = document.getElementById(id);
+  ch.classList.toggle('open');
+}
+function openChapter(id){
+  const ch = document.getElementById(id);
+  ch.classList.add('open');
+  setTimeout(() => ch.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+}
+
+// ── COLLAPSIBLE ──
+function toggleCollapsible(header){
+  header.parentElement.classList.toggle('open');
+}
+
+// ── DEPT TABS ──
+function showDeptType(btn, type){
+  document.querySelectorAll('.dept-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('dept-' + type);
+  if(el) el.style.display = 'block';
+  btn.classList.add('active');
+}
+
+// ── QUIZ LOGIC ──
+const quizState = {};
+
+function getOrInit(quizId){
+  if(!quizState[quizId]) quizState[quizId] = {answers:{}, submitted:false};
+  return quizState[quizId];
+}
+
+function answerMCQ(qId, chosen, correct, quizId){
+  const state = getOrInit(quizId);
+  if(state.submitted) return;
+  state.answers[qId] = {chosen, correct};
+  const card = document.getElementById(qId);
+  card.querySelectorAll('.q-opt').forEach((opt, i) => {
+    opt.classList.remove('selected');
+    const letters = ['a','b','c','d','e'];
+    if(letters[i] === chosen) opt.classList.add('selected');
+  });
+}
+
+function answerTF(qId, chosen, correct, quizId){
+  const state = getOrInit(quizId);
+  if(state.submitted) return;
+  state.answers[qId] = {chosen, correct};
+  const card = document.getElementById(qId);
+  card.querySelectorAll('.tf-btn').forEach(btn => {
+    btn.classList.remove('selected');
+    if((btn.textContent.includes('True') && chosen === 'T') ||
+       (btn.textContent.includes('False') && chosen === 'F')) {
+      btn.classList.add('selected');
+    }
+  });
+}
+
+function submitQuiz(quizId, scoreId, total){
+  const state = getOrInit(quizId);
+  state.submitted = true;
+  const section = document.getElementById(quizId);
+  const questions = section.querySelectorAll('.question-card');
+  let score = 0;
+
+  questions.forEach(card => {
+    const qId = card.id;
+    const ans = state.answers[qId];
+    const exp = document.getElementById('exp-' + qId);
+    if(exp) exp.classList.add('show');
+
+    if(!ans){
+      card.style.opacity = '0.7';
+      return;
+    }
+
+    const isCorrect = ans.chosen === ans.correct;
+    if(isCorrect) { card.classList.add('correct'); score++; }
+    else { card.classList.add('wrong'); }
+
+    // Highlight options
+    const isTF = card.querySelector('.tf-btn');
+    if(isTF){
+      card.querySelectorAll('.tf-btn').forEach(btn => {
+        const isT = btn.textContent.includes('True');
+        const btnVal = isT ? 'T' : 'F';
+        if(btnVal === ans.correct) btn.classList.add('opt-correct');
+        if(btnVal === ans.chosen && !isCorrect) btn.classList.add('opt-wrong');
+      });
+    } else {
+      const letters = ['a','b','c','d','e'];
+      card.querySelectorAll('.q-opt').forEach((opt, i) => {
+        if(letters[i] === ans.correct) opt.classList.add('opt-correct');
+        if(letters[i] === ans.chosen && !isCorrect) opt.classList.add('opt-wrong');
+      });
+    }
+  });
+
+  const scoreEl = document.getElementById(scoreId);
+  if(scoreEl) scoreEl.textContent = score + '/' + total;
+
+  const pct = Math.round(score / total * 100);
+  const resultEl = document.getElementById('result-' + quizId);
+  if(resultEl){
+    resultEl.classList.add('show');
+    const cls = pct >= 80 ? 'good' : pct >= 50 ? 'ok' : 'bad';
+    const msg = pct >= 80 ? '🎉 ممتاز! أنت جاهز للامتحان!' : pct >= 50 ? '📚 كويس! راجع المواضيع اللي غلطت فيها.' : '💪 محتاج مذاكرة أكتر — راجع الشرح وحاول تاني!';
+    resultEl.innerHTML = `<div class="result-score ${cls}">${score}/${total}</div><div class="result-msg">${pct}% — ${msg}</div>`;
+  }
+}
+
+function resetQuiz(quizId, scoreId){
+  delete quizState[quizId];
+  const section = document.getElementById(quizId);
+  section.querySelectorAll('.question-card').forEach(card => {
+    card.className = 'question-card';
+    card.style.opacity = '';
+    card.querySelectorAll('.q-opt').forEach(opt => {
+      opt.className = 'q-opt';
+      opt.onclick = opt.onclick; // keep handler
+    });
+    card.querySelectorAll('.tf-btn').forEach(btn => {
+      btn.className = 'tf-btn';
+    });
+    const exp = document.getElementById('exp-' + card.id);
+    if(exp) exp.classList.remove('show');
+  });
+  const scoreEl = document.getElementById(scoreId);
+  if(scoreEl){
+    const total = scoreEl.textContent.split('/')[1];
+    scoreEl.textContent = '0/' + total;
+  }
+  const resultEl = document.getElementById('result-' + quizId);
+  if(resultEl) resultEl.classList.remove('show');
+}
+
+// ── SEARCH ──
+function doSearch(q){
+  const sections = document.querySelectorAll('.chapter');
+  if(!q.trim()){
+    sections.forEach(s => s.style.display = 'block');
+    clearHighlights();
+    return;
+  }
+  const term = q.toLowerCase();
+  sections.forEach(s => {
+    const txt = s.textContent.toLowerCase();
+    if(txt.includes(term)){
+      s.style.display = 'block';
+      s.classList.add('open');
+    } else {
+      s.style.display = 'none';
+    }
+  });
+}
+function clearHighlights(){
+  document.querySelectorAll('.search-hl').forEach(el => {
+    el.outerHTML = el.textContent;
+  });
+}
+
+// ── ACTIVE NAV ──
+const navLinks = document.querySelectorAll('.sidebar-nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector('.sidebar-nav a[href="#' + e.target.id + '"]');
+      if(link) link.classList.add('active');
+    }
+  });
+}, {threshold: 0.2});
+document.querySelectorAll('.chapter, .summary-section').forEach(el => observer.observe(el));
+
+// Open chapter 1 by default
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('ch1').classList.add('open');
+});
+</script>
+</body>
+</html>
